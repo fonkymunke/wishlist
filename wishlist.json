@@ -1,74 +1,31 @@
 [
   {
-    "title": "Bum Figur",
-    "link": "https://www.tsoto.net/Shop/28120-Umineko_-_Nendoroid_-_Beatrice",
-    "image": "https://www.tsoto.net/media/shop/products/28000/28120.jpg",
+    "title": "Nendoroid Basic - Maomao",
+    "link": "https://www.tsoto.net/Shop/28076-Die_Tagebuecher_der_Apothekerin_-_Nendoroid_Basic_-_Maomao_(Banquet_of_the_Western_Capital_Ver)",
+    "image": "https://www.tsoto.net/media/shop/products/28000/28076.jpg",
     "emoji": "",
-    "price": "10001010",
+    "price": "37,99",
+    "tags": [
+      "Figur",
+      "Nendoroid"
+    ],
     "want": 5,
     "general": false,
-    "description": "100 uminigis",
-    "id": "d3584691",
-    "tags": [
-      "Figur"
-    ]
+    "description": "Vielleicht matching Jinshi für uns beide",
+    "id": "25186c4d"
   },
   {
-    "title": "Skirk Cosplay",
+    "title": "Mikan Tsumiki Cosplay",
     "link": "",
-    "image": "",
-    "emoji": "💎",
-    "price": "",
+    "image": "https://cdn.ezcosplay.com/media/catalog/product/s/u/super_danganronpa_dangan_ronpa_2_mikan_tsumiki_maid_cosplay_costume_dress-1.jpg",
+    "emoji": "",
+    "price": "20",
     "tags": [
       "Cosplay"
     ],
     "want": 3,
     "general": true,
-    "description": "skirk",
-    "id": "cc06ef5c"
-  },
-  {
-    "title": "Subway Sandwich",
-    "link": "",
-    "image": "",
-    "emoji": "🍰",
-    "price": "",
-    "tags": [
-      "Unsinn"
-    ],
-    "want": 5,
-    "general": true,
     "description": "",
-    "id": "0731a1b6"
-  },
-  {
-    "title": "Meg Cosplay",
-    "link": "",
-    "image": "",
-    "emoji": "🎮",
-    "price": "",
-    "tags": [
-      "Cosplay",
-      "Unsinn"
-    ],
-    "want": 5,
-    "general": true,
-    "description": "",
-    "id": "38e112d4"
-  },
-  {
-    "title": "kei Mochizuki - G.S. Collection - Mitsuami-chan",
-    "link": "https://www.tsoto.net/Shop/28122-kei_Mochizuki_-_G_S_Collection_-_Mitsuami-chan",
-    "image": "https://www.tsoto.net/media/shop/products/28000/28122.jpg",
-    "emoji": "",
-    "price": "233",
-    "tags": [
-      "Figur",
-      "Unsinn"
-    ],
-    "want": 3,
-    "general": false,
-    "description": "",
-    "id": "e5df92e6"
+    "id": "5eb5c3a4"
   }
 ]
