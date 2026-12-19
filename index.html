@@ -210,6 +210,120 @@ header { text-align: center; padding-top: 6px; }
 .close:hover { transform: rotate(90deg) scale(1.1); transition: transform .3s; }
 @media (max-width: 640px) { .modal-card { grid-template-columns: 1fr; } .modal-card .info { padding: 0 20px 22px; } }
 
+/* ── Jack Russell ───────────────────────────────────── */
+.dog { position: fixed; z-index: 30; left: 10px; bottom: 4px; display: flex; align-items: flex-end; gap: 4px; user-select: none; }
+.dog[hidden] { display: none; }
+.dog svg { width: 165px; height: 165px; overflow: visible; cursor: var(--cur-pointer); touch-action: manipulation;
+  filter: drop-shadow(0 8px 10px rgba(60,140,40,.35)); }
+.dog svg .pop { transform-box: fill-box; }
+#d-tail { transform-box: fill-box; transform-origin: 0% 100%; animation: wag .55s ease-in-out infinite alternate; }
+@keyframes wag { from { transform: rotate(-14deg); } to { transform: rotate(16deg); } }
+.dog.happy #d-tail, .dog.eating #d-tail { animation-duration: .11s; }
+.dog.sleep #d-tail { animation: none; transform: rotate(-20deg); }
+#d-head { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.dog.tilt #d-head { transform: rotate(-11deg); }
+.dog.happy #d-head { animation: wiggle-head .35s ease-in-out 3; }
+@keyframes wiggle-head { 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+.dog.sleep #d-head { transform: rotate(6deg) translateY(4px); }
+.d-ear { transform-box: fill-box; transform-origin: 50% 0%; transition: transform .25s cubic-bezier(.3,1.8,.5,1); }
+.dog:hover .d-ear-l, .dog.happy .d-ear-l { transform: rotate(-14deg); }
+.dog:hover .d-ear-r, .dog.happy .d-ear-r { transform: rotate(14deg); }
+#d-blink { transform-box: fill-box; transform-origin: 50% 50%; animation: blink-eye 5s infinite; }
+@keyframes blink-eye { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.08); } }
+#d-eyes-happy, #d-eyes-sleep, #d-tongue, #d-mouth-open { display: none; }
+.dog.happy #d-look, .dog.sleep #d-look { display: none; }
+.dog.happy #d-eyes-happy { display: inline; }
+.dog.sleep #d-eyes-sleep { display: inline; }
+.dog.happy #d-tongue { display: inline; }
+.dog.eating #d-mouth-open { display: inline; animation: chomp .22s steps(1) infinite; }
+.dog.eating #d-mouth-w { animation: chomp .22s steps(1) infinite reverse; }
+@keyframes chomp { 50% { opacity: 0; } }
+.dog.happy svg, .dog.eating svg { animation: hop .45s cubic-bezier(.3,1.6,.5,1); }
+@keyframes hop { 40% { transform: translateY(-14px) scale(1.04, .97); } }
+.dog-bubble { position: absolute; left: 28px; bottom: 158px; max-width: 220px; padding: 8px 14px; border-radius: 18px;
+  background: var(--glass); border: 2px solid #fff; color: var(--ink); font-weight: 900; font-size: .92rem; white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(255,61,154,.25); opacity: 0; transform: translateY(8px) scale(.8); transform-origin: 20% 100%;
+  transition: opacity .25s, transform .3s cubic-bezier(.3,1.6,.5,1); pointer-events: none; }
+.dog-bubble::after { content: ""; position: absolute; left: 30px; bottom: -9px; width: 14px; height: 14px; background: #fff;
+  border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(45deg); border-radius: 0 0 4px 0; }
+.dog-bubble.show { opacity: 1; transform: none; }
+.zzz { position: absolute; left: 112px; bottom: 120px; font-weight: 900; color: var(--ink2); font-size: 1.1rem; opacity: 0;
+  pointer-events: none; text-shadow: 0 0 6px #fff; }
+.dog.sleep .zzz { animation: zzz 2.4s ease-in-out infinite; }
+.dog.sleep .zzz:nth-child(2) { animation-delay: .8s; }
+.dog.sleep .zzz:nth-child(3) { animation-delay: 1.6s; }
+@keyframes zzz { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(26px, -46px) scale(1.2); } }
+.dog-panel { position: absolute; left: 146px; bottom: 16px; padding: 5px; border-radius: 999px; background: var(--glass); border: 2px solid #fff;
+  box-shadow: 0 8px 20px rgba(31,140,220,.25); display: grid; gap: 6px; transition: padding .2s, border-radius .2s; }
+.dog-panel .dog-name, .dog-panel .meter, .dog-panel .dog-hide, .feed-label { display: none; }
+.dog:hover .dog-panel, .dog:focus-within .dog-panel { padding: 10px 12px; border-radius: 20px; min-width: 132px; }
+.dog:hover .dog-name, .dog:focus-within .dog-name, .dog:hover .dog-hide, .dog:focus-within .dog-hide { display: block; }
+.dog:hover .meter, .dog:focus-within .meter { display: flex; }
+.dog:hover .feed-label, .dog:focus-within .feed-label { display: inline; }
+.dog-name { font-family: "Mochiy Pop One", sans-serif; font-weight: 400; color: var(--pink); font-size: 1rem; padding-right: 18px; }
+.meter { display: flex; align-items: center; gap: 6px; font-size: .8rem; }
+.meter i { flex: 1; height: 9px; border-radius: 5px; background: #fff; border: 1.5px solid #bfe9ff; overflow: hidden; position: relative; }
+.meter i::after { content: ""; position: absolute; inset: 0; width: var(--v, 50%); border-radius: inherit; transition: width .6s cubic-bezier(.3,1.4,.5,1);
+  background: linear-gradient(180deg, #ffe1f1, #ff7ec2 50%, #ff4fa3 51%, #ff9fd4); }
+.meter.food i::after { background: linear-gradient(180deg, #fffbe0, #ffd84d 50%, #ffb800 51%, #ffe27a); }
+.dog-feed { min-width: 42px; min-height: 42px; padding: 6px 10px; font-size: 1.1rem; }
+.dog:hover .dog-feed, .dog:focus-within .dog-feed { font-size: .9rem; }
+.dog-hide { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #fff; padding: 0;
+  font: inherit; font-size: .75rem; font-weight: 900; color: #fff; background: var(--gloss-aqua); line-height: 1; }
+.dog-call { position: fixed; z-index: 30; left: 14px; bottom: 14px; width: 54px; height: 54px; font-size: 1.6rem; }
+.dog-call[hidden] { display: none; }
+.treat { position: fixed; left: 0; top: 0; z-index: 101; font-size: 1.8rem; pointer-events: none; }
+@media (max-width: 560px) {
+  .dog svg { width: 100px; height: 100px; }
+  .dog-bubble { bottom: 96px; left: 10px; font-size: .8rem; }
+  .dog-panel { left: 88px; bottom: 6px; }
+  .dog-name { font-size: .85rem; }
+  .zzz { left: 66px; bottom: 74px; }
+}
+
+/* ── Favoriten (an Mochi verfüttert) ────────────────── */
+.hint { display: inline-block; margin-top: 12px; padding: 6px 14px; border-radius: 999px; font-size: .85rem; font-weight: 800;
+  color: #b8620a; background: linear-gradient(180deg, #fffdf0, #fff3c4); border: 2px solid #fff; box-shadow: 0 4px 12px rgba(255,170,0,.2); }
+.card.fav { border-color: #ffd84d; box-shadow: 0 12px 30px rgba(255,170,0,.28), 0 0 0 3px rgba(255,216,77,.55), inset 0 -4px 0 rgba(255,226,122,.8); }
+.card.drag-src { filter: grayscale(.5) opacity(.55); }
+.card::before { content: ""; position: absolute; inset: 0; z-index: 7; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at 70% 25%, rgba(255,255,255,.95), rgba(255,226,122,.75) 35%, rgba(255,170,0,0) 75%); }
+.card.fav-flash::before { animation: favflash 1.1s ease-out; }
+@keyframes favflash { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 0; } }
+.pic.shake { animation: shake .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes shake { 20% { transform: translateX(-6px) rotate(-3deg); } 40% { transform: translateX(6px) rotate(3deg); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+.fav-stamp { position: absolute; z-index: 4; top: 8px; right: 8px; width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center;
+  text-align: center; font-size: .58rem; line-height: 1.05; font-weight: 900; color: #fff; text-shadow: 0 1px 0 #b86f00;
+  background: radial-gradient(circle at 35% 28%, #fffbe0 0, #ffd84d 45%, #ffaa00 100%); border: 3px dashed #fff;
+  box-shadow: 0 6px 14px rgba(255,170,0,.5), 0 0 0 3px #ffd84d; transform: rotate(12deg); }
+.fav-stamp b { display: block; font-size: 1.35rem; text-shadow: none; }
+.fav-stamp.new { animation: stamp .75s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes stamp { 0% { transform: scale(3.4) rotate(-50deg); opacity: 0; } 55% { transform: scale(.82) rotate(18deg); opacity: 1; } 100% { transform: scale(1) rotate(12deg); } }
+.fav-stamp.gone { animation: stamp-out .4s ease-in both; }
+@keyframes stamp-out { to { transform: scale(0) rotate(-90deg); opacity: 0; } }
+.shelf.favs .shelf-head { background: var(--gloss-gold); box-shadow: 0 10px 22px rgba(255,170,0,.35); }
+.shelf.favs .shelf-head h2 { text-shadow: 0 2px 0 #d48a00; }
+.chip.favchip { background: var(--gloss-gold); text-shadow: 0 1px 0 #b86f00; }
+.chip.favchip.active { background: var(--gloss-pink); }
+.ghost { position: fixed; left: 0; top: 0; z-index: 102; width: 92px; height: 92px; border-radius: 50%; pointer-events: none;
+  display: grid; place-items: center; overflow: hidden; border: 3px solid #fff;
+  background: radial-gradient(circle at 35% 28%, #fff 0, #e6f8ff 55%, #9fdfff 100%); box-shadow: 0 14px 30px rgba(255,61,154,.45); }
+.ghost img { width: 84%; height: 84%; object-fit: contain; mix-blend-mode: multiply; }
+.ghost span { font-size: 3rem; }
+.ghost::after { content: ""; position: absolute; left: 14%; right: 14%; top: 4%; height: 42%; border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,0)); }
+body.dragging, body.dragging * { user-select: none; -webkit-user-select: none; }
+.card img { -webkit-touch-callout: none; -webkit-user-drag: none; }
+.dog.wants #d-mouth-open { display: inline; }
+.dog.wants #d-mouth-w { display: none; }
+.dog.wants #d-tail { animation-duration: .12s; }
+.dog.wants #d-blink { animation: none; transform: scale(1.18); }
+.dog.wants .d-ear-l { transform: rotate(-16deg); }
+.dog.wants .d-ear-r { transform: rotate(16deg); }
+.dog svg { transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+.dog.near svg { transform: scale(1.14) translateY(-6px); }
+.dog.near .dog-panel { opacity: .3; }
+
 /* ── Sonstiges ──────────────────────────────────────── */
 .bubble-btn { position: fixed; z-index: 40; right: 18px; bottom: 18px; width: 58px; height: 58px; border-radius: 50%; border: 3px solid #fff;
   font-size: 1.5rem; background: radial-gradient(circle at 35% 28%, #fff 0, #e6f8ff 50%, #7fd4ff 100%);
@@ -269,6 +383,7 @@ footer { text-align: center; margin-top: 50px; font-weight: 900; color: #fff; te
     <h1 id="title" title="klick mich ♡">Wunschliste</h1>
     <p class="sub">☁️ ₊˚⊹♡ alles was ich mir wünsch ♡⊹˚₊ ☁️</p>
     <div class="stats" id="stats"></div>
+    <div class="hint" id="hint">💡 zieh einen Wunsch zu Mochi 🐶 → er frisst ihn &amp; er wird Favorit ✨</div>
   </header>
 
   <div class="toolbar">
@@ -296,6 +411,70 @@ footer { text-align: center; margin-top: 50px; font-weight: 900; color: #fff; te
 <div class="modal" id="modal" hidden><div class="modal-card" id="modal-card" role="dialog" aria-modal="true"></div></div>
 <button class="bubble-btn top" id="totop" aria-label="Nach oben">⬆️</button>
 <button class="bubble-btn" id="mute" aria-label="Sound an/aus">🔊</button>
+<div class="dog" id="dog">
+  <div class="dog-bubble" id="dog-bubble"></div>
+  <span class="zzz">z</span><span class="zzz">Z</span><span class="zzz">z</span>
+  <svg id="dog-svg" viewBox="0 0 200 200" role="img" aria-label="Kawaii Jack Russell – klicken zum Streicheln">
+    <defs><clipPath id="d-headclip"><ellipse cx="82" cy="88" rx="50" ry="43"/></clipPath></defs>
+    <g stroke="#5b3a29" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <g id="d-tail">
+        <path d="M148 150 C 168 140, 174 118, 166 102" fill="none" stroke-width="14"/>
+        <path d="M148 150 C 168 140, 174 118, 166 102" fill="none" stroke="#fffdf8" stroke-width="6"/>
+        <circle cx="166" cy="103" r="3.6" fill="#e0a35c" stroke="none"/>
+      </g>
+      <ellipse cx="148" cy="177" rx="17" ry="9" fill="#fffdf8"/>
+      <ellipse cx="112" cy="148" rx="48" ry="36" fill="#fffdf8"/>
+      <path d="M130 126 C 144 122, 152 132, 150 144 C 141 149, 130 141, 130 126 Z" fill="#e0a35c" stroke="none"/>
+      <rect x="77" y="148" width="19" height="35" rx="9.5" fill="#fffdf8"/>
+      <rect x="102" y="148" width="19" height="35" rx="9.5" fill="#fffdf8"/>
+      <path d="M83 176 v5 M90 176 v5 M108 176 v5 M115 176 v5" stroke-width="2"/>
+      <path d="M56 126 Q 84 142, 110 128" fill="none" stroke="#ff4fa3" stroke-width="10"/>
+      <g fill="#fff" stroke="none"><circle cx="64" cy="131" r="1.8"/><circle cx="73" cy="135" r="1.8"/><circle cx="95" cy="135" r="1.8"/><circle cx="104" cy="131" r="1.8"/></g>
+      <path d="M84 139 C 80 134, 74 138, 78 143 L 84 149 L 90 143 C 94 138, 88 134, 84 139 Z" fill="#ffd84d" stroke="#c98a00" stroke-width="2"/>
+      <g id="d-head">
+        <ellipse cx="82" cy="88" rx="50" ry="43" fill="#fffdf8" stroke="none"/>
+        <g clip-path="url(#d-headclip)" stroke="none">
+          <path d="M86 46 C 112 42, 136 60, 134 86 C 130 98, 114 100, 106 92 C 101 80, 94 70, 86 68 Z" fill="#e0a35c"/>
+          <ellipse cx="46" cy="60" rx="18" ry="13" fill="#e0a35c"/>
+        </g>
+        <ellipse cx="82" cy="88" rx="50" ry="43" fill="none"/>
+        <path class="d-ear d-ear-l" d="M44 56 L68 46 C 64 60, 54 72, 40 78 C 33 71, 35 61, 44 56 Z" fill="#d9944a"/>
+        <path class="d-ear d-ear-r" d="M120 56 L96 46 C 100 60, 110 72, 124 78 C 131 71, 129 61, 120 56 Z" fill="#d9944a"/>
+        <g transform="translate(112 46) rotate(18)">
+          <path d="M0 0 L-13 -8 L-13 8 Z M0 0 L13 -8 L13 8 Z" fill="#ff7ec2" stroke-width="2.5"/>
+          <circle r="4" fill="#ff4fa3" stroke-width="2.5"/>
+        </g>
+        <ellipse cx="52" cy="105" rx="8" ry="4.5" fill="#ff9fc9" stroke="none" opacity=".75"/>
+        <ellipse cx="112" cy="105" rx="8" ry="4.5" fill="#ff9fc9" stroke="none" opacity=".75"/>
+        <g id="d-look"><g id="d-blink" stroke="none">
+          <ellipse cx="64" cy="92" rx="7.5" ry="9.5" fill="#2b1b14"/>
+          <ellipse cx="100" cy="92" rx="7.5" ry="9.5" fill="#2b1b14"/>
+          <circle cx="61" cy="88" r="3" fill="#fff"/><circle cx="97" cy="88" r="3" fill="#fff"/>
+          <circle cx="66.5" cy="95.5" r="1.4" fill="#fff"/><circle cx="102.5" cy="95.5" r="1.4" fill="#fff"/>
+        </g></g>
+        <g id="d-eyes-happy" fill="none" stroke="#2b1b14" stroke-width="3.6">
+          <path d="M56 95 Q 64 84, 72 95"/><path d="M92 95 Q 100 84, 108 95"/>
+        </g>
+        <g id="d-eyes-sleep" fill="none" stroke="#2b1b14" stroke-width="3.2">
+          <path d="M56 92 Q 64 99, 72 92"/><path d="M92 92 Q 100 99, 108 92"/>
+        </g>
+        <path d="M77 101 Q 82 97.5, 87 101 Q 86 106.5, 82 107.5 Q 78 106.5, 77 101 Z" fill="#2b1b14" stroke-width="1.5"/>
+        <ellipse cx="80" cy="101" rx="1.6" ry="1" fill="#fff" stroke="none"/>
+        <path id="d-tongue" d="M78 112 C 78 122, 86 122, 86 112 Z" fill="#ff7aa8" stroke-width="2"/>
+        <path id="d-mouth-w" d="M73 110 Q 77.5 115.5, 82 110 Q 86.5 115.5, 91 110" fill="none" stroke-width="2.6"/>
+        <ellipse id="d-mouth-open" cx="82" cy="114" rx="6.5" ry="5.5" fill="#8a2f45" stroke-width="2.2"/>
+      </g>
+    </g>
+  </svg>
+  <div class="dog-panel">
+    <button class="dog-hide" id="dog-hide" aria-label="Hund ausblenden">✕</button>
+    <div class="dog-name" id="dog-name">🐾 Mochi</div>
+    <div class="meter food" title="satt"><span>🍖</span><i id="m-food"></i></div>
+    <div class="meter" title="glücklich"><span>💖</span><i id="m-love"></i></div>
+    <button class="btn green dog-feed" id="dog-feed" aria-label="Füttern">🦴<span class="feed-label"> füttern</span></button>
+  </div>
+</div>
+<button class="bubble-btn dog-call" id="dog-call" aria-label="Hund zurückholen" hidden>🐶</button>
 <canvas id="fx"></canvas>
 
 <script>
@@ -403,14 +582,14 @@ const Sound = {
     g.gain.exponentialRampToValueAtTime(0.0001, t + d);
     o.connect(g).connect(this.master); o.start(t); o.stop(t + d + 0.03);
   },
-  noise(d = 0.06, v = 0.12) {
+  noise(d = 0.06, v = 0.12, freq = 2400, delay = 0) {
     if (!this.on) return;
     const c = this.ensure(); if (!c) return;
     const buf = c.createBuffer(1, Math.ceil(c.sampleRate * d), c.sampleRate), data = buf.getChannelData(0);
     for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
     const src = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
-    src.buffer = buf; bp.type = "bandpass"; bp.frequency.value = 2400; g.gain.value = v;
-    src.connect(bp).connect(g).connect(this.master); src.start();
+    src.buffer = buf; bp.type = "bandpass"; bp.frequency.value = freq; g.gain.value = v;
+    src.connect(bp).connect(g).connect(this.master); src.start(c.currentTime + delay);
   },
   hover() { const n = performance.now(); if (n - this.last < 70) return; this.last = n; this.tone({ f: 1760 + Math.random() * 300, d: 0.07, v: 0.035 }); },
   click() { this.tone({ f: 784, to: 1568, d: 0.12, type: "triangle", v: 0.1 }); this.tone({ f: 2093, d: 0.12, v: 0.04, delay: 0.05 }); },
@@ -419,6 +598,19 @@ const Sound = {
   open() { this.tone({ f: 523, to: 1046, d: 0.18, type: "triangle", v: 0.09 }); this.tone({ f: 1568, d: 0.3, v: 0.05, delay: 0.1 }); this.tone({ f: 2093, d: 0.3, v: 0.04, delay: 0.17 }); },
   close() { this.tone({ f: 1046, to: 392, d: 0.16, type: "triangle", v: 0.08 }); },
   tick() { this.tone({ f: 2400, d: 0.04, type: "square", v: 0.015 }); },
+  bark() {
+    if (!this.on) return;
+    const c = this.ensure(); if (!c) return;
+    [0, 0.17].forEach((dl) => {
+      const t = c.currentTime + dl, o = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(560, t); o.frequency.exponentialRampToValueAtTime(230, t + 0.11);
+      lp.type = "lowpass"; lp.frequency.value = 1500;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.11, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+      o.connect(lp).connect(g).connect(this.master); o.start(t); o.stop(t + 0.15);
+    });
+  },
+  happy() { this.tone({ f: 880, to: 1480, d: 0.2, v: 0.06 }); this.tone({ f: 1175, to: 1976, d: 0.22, v: 0.05, delay: 0.16 }); },
+  chomp() { [0, 0.22, 0.44, 0.66].forEach((dl) => this.noise(0.07, 0.16, 700, dl)); },
 };
 function unlockAudio() {
   if (Sound.unlocked) return;
@@ -464,14 +656,15 @@ function star(ctx, x, y, r, rot = 0) {
   ctx.closePath(); ctx.fill(); ctx.restore();
 }
 const SPARK_COLORS = ["#ffffff", "#ff8cc8", "#7fdcff", "#ffe27a", "#c9a7ff"];
-function spawn(x, y, n, { emoji = false, speed = 4, life = 900, size = [4, 9], gravity = 0.08 } = {}) {
-  const EMO = ["💖", "✨", "⭐", "🎀", "💗", "🌸"];
+function spawn(x, y, n, { emoji = false, chars = null, speed = 4, life = 900, size = [4, 9], gravity = 0.08 } = {}) {
+  const EMO = chars || ["💖", "✨", "⭐", "🎀", "💗", "🌸"];
+  if (chars) emoji = true;
   for (let i = 0; i < n; i++) {
     const a = rnd(0, Math.PI * 2), s = rnd(speed * 0.3, speed);
     parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - (emoji ? 1.5 : 0.5), g: gravity, life, max: life,
       size: rnd(...size), rot: rnd(0, 6.3), vr: rnd(-0.2, 0.2),
       color: SPARK_COLORS[(Math.random() * SPARK_COLORS.length) | 0],
-      ch: emoji && Math.random() < 0.6 ? EMO[(Math.random() * EMO.length) | 0] : null });
+      ch: emoji && (chars || Math.random() < 0.6) ? EMO[(Math.random() * EMO.length) | 0] : null });
   }
   if (parts.length > 400) parts.splice(0, parts.length - 400);
 }
@@ -553,6 +746,19 @@ addEventListener("pointerdown", (e) => {
 /* ── Daten & Rendering ─────────────────────────────── */
 const state = { items: [], tags: new Set(), q: "", sort: "want", maxPrice: null, priceTop: 0 };
 const tagsOf = (it) => (it.tags.length ? it.tags : ["Sonstiges"]);
+state.favOnly = false;
+const favKey = (it) => String(it.id || it.title);
+const Favs = (() => {
+  let set;
+  try { set = new Set(JSON.parse(localStorage.getItem("wl-favs")) || []); } catch { set = new Set(); }
+  const save = () => { try { localStorage.setItem("wl-favs", JSON.stringify([...set])); } catch {} };
+  return {
+    has: (it) => set.has(favKey(it)),
+    add: (it) => { set.add(favKey(it)); save(); },
+    remove: (it) => { set.delete(favKey(it)); save(); },
+    count: () => state.items.filter((it) => set.has(favKey(it))).length,
+  };
+})();
 
 function sortItems(list) {
   const by = {
@@ -604,7 +810,8 @@ function actions(it) {
   return box;
 }
 function card(it, delay) {
-  const c = h("article", { class: "card" + (it.want === 5 ? " want5" : ""), style: `--d:${delay}s`, tabindex: "0" },
+  const c = h("article", { class: "card" + (it.want === 5 ? " want5" : "") + (Favs.has(it) ? " fav" : ""),
+    style: `--d:${delay}s`, tabindex: "0", "data-key": favKey(it) },
     it.want === 5 ? h("div", { class: "ribbon", text: "♡ OMG MUSS HABEN ♡" }) : null,
     picture(it),
     h("div", { class: "info" },
@@ -613,7 +820,13 @@ function card(it, delay) {
       it.tags.length ? h("div", { class: "tags" }, it.tags.map((t) => h("span", { class: "tag", text: "#" + t }))) : null,
       it.description ? h("p", { class: "desc", text: it.description }) : null,
       actions(it)));
-  c.addEventListener("click", (e) => { if (!e.target.closest("a")) openModal(it); else Sound.click(); });
+  if (Favs.has(it)) c.querySelector(".pic").append(stamp());
+  c.addEventListener("click", (e) => {
+    if (Drag.suppressClick) { e.preventDefault(); return; }
+    if (!e.target.closest("a")) openModal(it); else Sound.click();
+  });
+  c.addEventListener("pointerdown", (e) => Drag.start(e, it, c));
+  c.addEventListener("dragstart", (e) => e.preventDefault());
   c.addEventListener("keydown", (e) => { if (e.key === "Enter") openModal(it); });
   if (!TOUCH && !REDUCED) {
     c.addEventListener("pointermove", (e) => {
@@ -630,6 +843,9 @@ const appear = new IntersectionObserver((entries) => {
   for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); appear.unobserve(e.target); }
 }, { rootMargin: "0px 0px -30px 0px" });
 
+function stamp(isNew = false) {
+  return h("div", { class: "fav-stamp" + (isNew ? " new" : ""), title: DOG_NAME + "s Favorit" }, h("b", { text: "🐾" }), DOG_NAME.toUpperCase() + "S", h("br"), "FAV ♡");
+}
 function shelf(name, icon, list, extraClass = "") {
   const id = "tag-" + encodeURIComponent(name);
   return h("section", { class: "shelf " + extraClass, id },
@@ -640,11 +856,11 @@ function shelf(name, icon, list, extraClass = "") {
 function renderChips() {
   const box = $("#chips"); box.replaceChildren();
   const make = (name, icon, n) => {
-    const active = name === "Alle" ? !state.tags.size : state.tags.has(name);
+    const active = name === "Alle" ? !state.tags.size && !state.favOnly : state.tags.has(name);
     const b = h("button", { class: "chip" + (active ? " active" : ""), "aria-pressed": active },
       `${icon} ${name}`, h("span", { class: "n", text: n }), active && name !== "Alle" ? h("span", { class: "x", text: "✕" }) : null);
     b.addEventListener("click", () => {
-      if (name === "Alle") state.tags.clear();
+      if (name === "Alle") { state.tags.clear(); state.favOnly = false; }
       else if (state.tags.has(name)) state.tags.delete(name);
       else state.tags.add(name);
       Sound.click();
@@ -655,16 +871,27 @@ function renderChips() {
     return b;
   };
   box.append(make("Alle", "✨", state.items.length));
+  const nf = Favs.count();
+  if (nf || state.favOnly) {
+    const fb = h("button", { class: "chip favchip" + (state.favOnly ? " active" : ""), "aria-pressed": state.favOnly },
+      "🐾 Favoriten", h("span", { class: "n", text: nf }), state.favOnly ? h("span", { class: "x", text: "✕" }) : null);
+    fb.addEventListener("click", () => {
+      state.favOnly = !state.favOnly; Sound.click();
+      renderChips(); renderShelves(); $(".toolbar").scrollIntoView({ block: "start" });
+    });
+    box.append(fb);
+  }
   for (const [t, list] of groups()) box.append(make(t, tagIcon(t), list.length));
 }
 function filtered() {
   return state.items.filter((it) => matches(it)
     && [...state.tags].every((t) => tagsOf(it).includes(t))
-    && (state.maxPrice == null || (it.priceNum != null && it.priceNum <= state.maxPrice)));
+    && (state.maxPrice == null || (it.priceNum != null && it.priceNum <= state.maxPrice))
+    && (!state.favOnly || Favs.has(it)));
 }
 function renderShelves() {
   const main = $("#shelves"); main.replaceChildren();
-  const filtering = state.tags.size || state.q || state.maxPrice != null;
+  const filtering = state.tags.size || state.q || state.maxPrice != null || state.favOnly;
   $("#reset").hidden = !(filtering || state.sort !== "want");
   if (!state.items.length) {
     main.append(h("div", { class: "empty" }, h("span", { class: "big", text: "☁️" }), "noch keine Wünsche eingetragen … bald! ✨"));
@@ -674,11 +901,14 @@ function renderShelves() {
     // Shop-Ergebnisliste: alles in einem Regal, sortiert
     const list = sortItems(filtered());
     const tags = [...state.tags];
-    const name = tags.length ? tags.join(" + ") : state.sort === "price-asc" ? "günstigste zuerst" :
+    const name = tags.length ? tags.join(" + ") : state.favOnly ? `${DOG_NAME}s Favoriten` : state.sort === "price-asc" ? "günstigste zuerst" :
                  state.sort === "price-desc" ? "teuerste zuerst" : "Ergebnisse";
-    const icon = tags.length === 1 ? tagIcon(tags[0]) : state.sort.startsWith("price") && !tags.length ? "💸" : "🔎";
-    if (list.length) main.append(shelf(name, icon, list));
+    const icon = tags.length === 1 ? tagIcon(tags[0]) : state.favOnly && !tags.length ? "🐾"
+               : state.sort.startsWith("price") && !tags.length ? "💸" : "🔎";
+    if (list.length) main.append(shelf(name, icon, list, state.favOnly && !tags.length ? "favs" : ""));
   } else {
+    const favs = state.items.filter((it) => Favs.has(it));
+    if (favs.length) main.append(shelf(`${DOG_NAME}s Favoriten`, "🐾", sortItems(favs), "favs"));
     const top = state.items.filter((it) => it.want === 5);
     if (top.length) main.append(shelf("OMG MUSS HABEN", "🔥", sortItems(top), "top"));
     for (const [t, list] of groups()) main.append(shelf(t, tagIcon(t), sortItems(list)));
@@ -688,14 +918,13 @@ function renderShelves() {
   }
 }
 function renderStats() {
-  const total = state.items.reduce((s, it) => s + (it.priceNum || 0), 0);
   const tagCount = groups().filter(([t]) => t !== "Sonstiges").length;
   const stat = (label, value) => h("span", { class: "stat" }, label, " ", h("b", { text: value }));
   $("#stats").replaceChildren(
     stat("🎁", `${state.items.length} ${state.items.length === 1 ? "Wunsch" : "Wünsche"}`),
     stat("🏷️", `${tagCount} Kategorien`),
     stat("💖", `${state.items.filter((it) => it.want === 5).length}× MUSS HABEN`),
-    total > 0 ? stat("💸", "~ " + total.toLocaleString("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 })) : null);
+    stat("🐾", `${Favs.count()} Favoriten`));
 }
 
 /* ── Quick-View ────────────────────────────────────── */
@@ -713,7 +942,13 @@ function openModal(it) {
       it.tags.length ? h("div", { class: "tags" }, it.tags.map((t) => h("span", { class: "tag", text: "#" + t }))) : null,
       it.general ? h("p", { class: "desc", text: "🌍 Egal welche Version – Hauptsache sowas! ♡" }) : null,
       it.description ? h("p", { class: "desc", text: it.description }) : null,
-      actions(it)));
+      actions(it),
+      Favs.has(it)
+        ? h("button", { class: "btn", onclick: () => { closeModal(); unfavorite(it); }, text: "💔 kein Favorit mehr" })
+        : h("button", { class: "btn green", onclick: () => {
+            const r = modalCard.querySelector(".pic").getBoundingClientRect();
+            closeModal(); Dog.eat(it, r.left + r.width / 2, r.top + r.height / 2);
+          }, text: `🐶 an ${DOG_NAME} verfüttern` })));
   modalCard.classList.toggle("want5", it.want === 5);
   modal.hidden = false;
   document.body.style.overflow = "hidden";
@@ -757,7 +992,7 @@ priceInput.addEventListener("input", () => {
   searchTimer = setTimeout(renderShelves, 120);
 });
 $("#reset").addEventListener("click", () => {
-  state.tags.clear(); state.q = ""; state.maxPrice = null; state.sort = "want";
+  state.tags.clear(); state.q = ""; state.maxPrice = null; state.sort = "want"; state.favOnly = false;
   $("#search").value = ""; $("#sort").value = "want"; priceInput.value = state.priceTop; showPrice();
   Sound.close(); renderChips(); renderShelves();
 });
@@ -815,6 +1050,327 @@ async function load() {
       "Wunschliste konnte nicht geladen werden … später nochmal probieren!"));
   }
 }
+/* ── Kawaii Jack Russell ───────────────────────────── */
+const DOG_NAME = "Mochi";      // ← Name vom Hund hier ändern
+const Dog = (() => {
+  const el = $("#dog"), svg = $("#dog-svg"), bubble = $("#dog-bubble"), look = $("#d-look");
+  const callBtn = $("#dog-call");
+  $("#dog-name").textContent = "🐾 " + DOG_NAME;
+  $("#hint").textContent = `💡 zieh einen Wunsch zu ${DOG_NAME} 🐶 → er frisst ihn & er wird Favorit ✨`;
+  const load = () => { try { return JSON.parse(localStorage.getItem("wl-dog")) || {}; } catch { return {}; } };
+  const st = Object.assign({ food: 70, love: 70, t: Date.now(), hidden: false }, load());
+  const save = () => { try { localStorage.setItem("wl-dog", JSON.stringify(st)); } catch {} };
+  let lastAct = Date.now(), busy = 0, bubbleTimer, stroke = 0, lastPet = 0;
+
+  function decay() {                     // Hunger & Laune sinken langsam mit der Zeit
+    const min = (Date.now() - st.t) / 60000;
+    st.food = Math.max(0, st.food - min * 0.5);
+    st.love = Math.max(0, st.love - min * 0.25);
+    st.t = Date.now();
+    $("#m-food").style.setProperty("--v", st.food + "%");
+    $("#m-love").style.setProperty("--v", st.love + "%");
+    save();
+  }
+  function say(text, ms = 2600) {
+    bubble.textContent = text;
+    bubble.classList.add("show");
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(() => bubble.classList.remove("show"), ms);
+  }
+  const pick = (a) => a[(Math.random() * a.length) | 0];
+  function mood(cls, ms) {
+    el.classList.remove("happy", "eating", "sleep", "tilt");
+    void el.offsetWidth;
+    el.classList.add(cls);
+    clearTimeout(busy);
+    busy = setTimeout(() => el.classList.remove(cls), ms);
+  }
+  function wake() {
+    lastAct = Date.now();
+    if (el.classList.contains("sleep")) { el.classList.remove("sleep"); say("*gähn* … oh, hi! 🥱💕"); return true; }
+    return false;
+  }
+  function headPos() {
+    const r = svg.getBoundingClientRect(), s = r.width / 200;
+    return { x: r.left + 82 * s, y: r.top + 70 * s, mx: r.left + 82 * s, my: r.top + 113 * s };
+  }
+  function pet() {
+    const now = Date.now();
+    if (now - lastPet < 700) return;
+    lastPet = now;
+    if (wake()) return;
+    decay(); st.love = Math.min(100, st.love + 12); decay();
+    mood("happy", 1600);
+    Sound.happy();
+    const p = headPos();
+    spawn(p.x, p.y, 9, { emoji: true, chars: ["💖", "💕", "💗", "✨"], speed: 3.5, life: 1100, gravity: -0.02 });
+    say(st.love >= 100 ? pick(["ich liebe dich sooo sehr 🥺💖", "MAXIMALE LIEBE ✨💖✨"])
+      : pick(["hihi! 💕", "mehr streicheln!! ✨", "*wedel wedel* 🐾", "du bist die beste 🥺💖", "kraul mich hinterm ohr~ 🎀", "♡ ♡ ♡"]));
+  }
+  function feed() {
+    if (el.classList.contains("eating")) return;
+    wake(); decay();
+    if (st.food >= 98) { mood("tilt", 1400); Sound.bark(); say(pick(["bin sooo satt~ 😴", "kein platz mehr im bauch 🥺", "später nochmal! 🐾"])); return; }
+    const btn = $("#dog-feed").getBoundingClientRect(), p = headPos();
+    const treat = h("span", { class: "treat", text: pick(["🦴", "🍖", "🧀", "🍪", "🥕", "🍗"]) });
+    document.body.append(treat);
+    const x0 = btn.left + btn.width / 2 - 14, y0 = btn.top - 10, x1 = p.mx - 14, y1 = p.my - 18;
+    Sound.click();
+    const anim = treat.animate([
+      { transform: `translate(${x0}px, ${y0}px) rotate(0) scale(1)` },
+      { transform: `translate(${(x0 + x1) / 2}px, ${Math.min(y0, y1) - 90}px) rotate(200deg) scale(1.3)`, offset: 0.5 },
+      { transform: `translate(${x1}px, ${y1}px) rotate(400deg) scale(.5)` },
+    ], { duration: REDUCED ? 1 : 650, easing: "ease-in-out" });
+    anim.onfinish = () => {
+      treat.remove();
+      st.food = Math.min(100, st.food + 25); st.love = Math.min(100, st.love + 5); decay();
+      mood("eating", 1000);
+      Sound.chomp();
+      spawn(p.mx, p.my, 8, { speed: 2.5, life: 700, size: [2, 4], gravity: 0.15 });
+      setTimeout(() => {
+        mood("happy", 1200);
+        spawn(p.x, p.y, 6, { emoji: true, chars: ["💖", "✨", "⭐"], speed: 3, life: 1000, gravity: -0.02 });
+        say(st.food >= 95 ? "pappsatt & glücklich 💖🐾" : pick(["mjam mjam! 🍖", "LECKER!! ✨", "*schmatz* 💕", "noch eins? 🥺", "beste leckerli ever 🦴"]));
+      }, 1000);
+    };
+  }
+  function setHidden(v) {
+    st.hidden = v; save();
+    el.hidden = v; callBtn.hidden = !v;
+  }
+
+  // Streicheln: anklicken oder mit der Maus über den Hund "streichen"
+  svg.addEventListener("click", pet);
+  svg.addEventListener("pointermove", (e) => {
+    stroke += Math.abs(e.movementX) + Math.abs(e.movementY);
+    if (stroke > 260) { stroke = 0; pet(); }
+  });
+  svg.addEventListener("pointerleave", () => { stroke = 0; });
+  $("#dog-feed").addEventListener("click", feed);
+  $("#dog-hide").addEventListener("click", () => { Sound.close(); setHidden(true); });
+  callBtn.addEventListener("click", () => { setHidden(false); Sound.bark(); say(`wuff! ${DOG_NAME} ist wieder da 🐾`); });
+
+  // Augen folgen dem Cursor
+  addEventListener("pointermove", (e) => {
+    if (el.hidden) return;
+    const r = svg.getBoundingClientRect(), s = r.width / 200;
+    const dx = e.clientX - (r.left + 82 * s), dy = e.clientY - (r.top + 92 * s), d = Math.hypot(dx, dy) || 1;
+    const k = Math.min(1, d / 300) * 3;
+    look.setAttribute("transform", `translate(${(dx / d * k).toFixed(2)} ${(dy / d * k).toFixed(2)})`);
+  });
+
+  // Leerlauf: plappern, Kopf schief legen, einschlafen
+  setInterval(() => {
+    decay();
+    if (el.hidden || el.classList.contains("happy") || el.classList.contains("eating")) return;
+    const idle = Date.now() - lastAct;
+    if (idle > 60000) { if (!el.classList.contains("sleep")) { el.classList.add("sleep"); bubble.classList.remove("show"); } return; }
+    if (Math.random() < 0.12) {
+      mood("tilt", 1500);
+      say(st.food < 25 ? pick(["hab hunger … 🥺🦴", "*magen knurrt* 🍖", "leckerli bitte? 🥺"])
+        : st.love < 25 ? pick(["streichel mich mal~ 🥺", "fühl mich einsam 💧"])
+        : pick(["wuff! 🐾", "schau dir die wünsche an ✨", "🎀 bin heute extra cute", "was wünschst du dir am meisten? 💭", "*schnüffel schnüffel*", "♪ ～(^^～)"]));
+    }
+  }, 2500);
+  ["pointerdown", "keydown", "scroll"].forEach((ev) => addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true }));
+
+  decay();
+  setHidden(st.hidden);
+  setTimeout(() => { if (!st.hidden) say(st.food < 25 ? `wuff! ich bin ${DOG_NAME} … und hab hunger 🥺` : `wuff! ich bin ${DOG_NAME} 🐾💕`, 3200); }, 1400);
+  return { pet, feed, say, mood, wake, headPos, setHidden, el, svg, st, decay, isHidden: () => el.hidden };
+})();
+
+/* ── Wünsche an Mochi verfüttern = Favorit ─────────── */
+function cardsOf(it) { return [...document.querySelectorAll(".card")].filter((c) => c.dataset.key === favKey(it)); }
+function refreshFavUI() { renderChips(); renderStats(); }
+function favorite(it) {
+  Favs.add(it);
+  for (const c of cardsOf(it)) {
+    c.classList.add("fav");
+    c.classList.remove("fav-flash"); void c.offsetWidth; c.classList.add("fav-flash");
+    const pic = c.querySelector(".pic");
+    pic.querySelector(".fav-stamp")?.remove();
+    pic.classList.remove("shake"); void pic.offsetWidth; pic.classList.add("shake");
+    setTimeout(() => pic.append(stamp(true)), 250);
+    const r = c.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight) {
+      spawn(r.right - 40, r.top + 50, 16, { chars: ["🐾", "⭐", "✨", "💛"], speed: 6, life: 1300, size: [5, 10] });
+    }
+  }
+  // in der Favoriten-Ansicht direkt einsortieren
+  const main = $("#shelves");
+  let favShelf = main.querySelector(".shelf.favs");
+  const browsing = !(state.tags.size || state.q || state.maxPrice != null || state.favOnly || state.sort.startsWith("price"));
+  if (browsing) {
+    // Scroll-Position halten, damit nichts springt, wenn oben das Favoriten-Regal wächst
+    const anchor = cardsOf(it).find((c) => { const r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
+    const before = anchor?.getBoundingClientRect().top;
+    requestAnimationFrame(() => {
+      if (anchor && before != null) scrollBy({ top: anchor.getBoundingClientRect().top - before, behavior: "instant" });
+    });
+    if (!favShelf) {
+      favShelf = shelf(`${DOG_NAME}s Favoriten`, "🐾", [it], "favs");
+      main.prepend(favShelf);
+    } else {
+      favShelf.querySelector(".grid").prepend(card(it, 0));
+      favShelf.querySelector(".count").textContent = favShelf.querySelectorAll(".card").length;
+    }
+  }
+  refreshFavUI();
+}
+function unfavorite(it) {
+  Favs.remove(it);
+  Sound.close();
+  for (const c of cardsOf(it)) {
+    if (c.closest(".shelf.favs")) {
+      c.style.transition = "opacity .35s, transform .35s"; c.style.opacity = "0";
+      setTimeout(() => {
+        const sh = c.closest(".shelf"); c.remove();
+        if (sh) { const n = sh.querySelectorAll(".card").length; if (n) sh.querySelector(".count").textContent = n; else sh.remove(); }
+      }, 360);
+    } else {
+      c.classList.remove("fav");
+      const st = c.querySelector(".fav-stamp");
+      if (st) { st.classList.add("gone"); setTimeout(() => st.remove(), 400); }
+    }
+  }
+  if (!Dog.isHidden()) Dog.say(Math.random() < 0.5 ? "oki … 🥺" : "schade, war so lecker 💧");
+  refreshFavUI();
+}
+
+// Dog.eat: Wunsch fliegt in Mochis Maul, er mampft, Wunsch wird Favorit
+Dog.eat = (it, fromX, fromY, ghost = null) => {
+  if (Dog.isHidden()) Dog.setHidden(false);
+  Dog.wake();
+  const g = ghost || makeGhost(it);
+  if (!ghost) { document.body.append(g); }
+  if (Favs.has(it)) {
+    Dog.say("den hab ich doch schon lieb 🥰🐾");
+    Dog.mood("tilt", 1300); Sound.bark();
+    flyBack(g, fromX, fromY);
+    return;
+  }
+  const p = Dog.headPos();
+  const sx = fromX - 46, sy = fromY - 46;
+  Dog.el.classList.add("wants");
+  const anim = g.animate([
+    { transform: `translate(${sx}px, ${sy}px) scale(1) rotate(0)` },
+    { transform: `translate(${(sx + p.mx - 46) / 2}px, ${Math.min(sy, p.my) - 120}px) scale(1.15) rotate(180deg)`, offset: 0.55 },
+    { transform: `translate(${p.mx - 46}px, ${p.my - 46}px) scale(.12) rotate(420deg)` },
+  ], { duration: REDUCED ? 1 : (ghost ? 420 : 750), easing: "cubic-bezier(.5,0,.6,1)", fill: "forwards" });
+  anim.onfinish = () => {
+    g.remove();
+    Dog.el.classList.remove("wants", "near");
+    Dog.mood("eating", 1100);
+    Sound.chomp();
+    spawn(p.mx, p.my, 10, { speed: 3, life: 800, size: [2, 4], gravity: 0.15 });
+    spawn(p.mx, p.my, 4, { chars: [it.emoji || "🎁", "✨"], speed: 3, life: 900, gravity: 0.1 });
+    Dog.decay(); Dog.st.food = Math.min(100, Dog.st.food + 15); Dog.st.love = Math.min(100, Dog.st.love + 12); Dog.decay();
+    setTimeout(() => {
+      Dog.mood("happy", 1500);
+      Sound.chime();
+      spawn(p.x, p.y, 12, { chars: ["💖", "🐾", "✨", "💛"], speed: 4, life: 1300, gravity: -0.03 });
+      const short = it.title.length > 22 ? it.title.slice(0, 21) + "…" : it.title;
+      Dog.say(`mjam! „${short}“ ist jetzt mein fav 💖🐾`, 3200);
+      favorite(it);
+    }, 1050);
+  };
+};
+function makeGhost(it) {
+  const img = safeUrl(it.image);
+  const g = h("div", { class: "ghost" }, img ? h("img", { src: img, alt: "", referrerpolicy: "no-referrer", draggable: "false" })
+                                            : h("span", { text: it.emoji || "🎁" }));
+  const im = g.querySelector("img");
+  if (im) im.addEventListener("error", () => im.replaceWith(h("span", { text: it.emoji || "🎁" })));
+  return g;
+}
+function flyBack(g, x, y) {
+  const cur = getComputedStyle(g).transform;
+  const a = g.animate([{ transform: cur === "none" ? "translate(0,0)" : cur }, { transform: `translate(${x - 46}px, ${y - 46}px) scale(.3)` }],
+    { duration: REDUCED ? 1 : 380, easing: "cubic-bezier(.3,1.4,.5,1)", fill: "forwards" });
+  a.onfinish = () => g.remove();
+}
+
+// Ziehen mit Maus (sofort) oder Finger (kurz gedrückt halten)
+const Drag = {
+  suppressClick: false, active: null,
+  start(e, it, c) {
+    if (e.button !== 0 || e.target.closest("a, button")) return;
+    if (e.pointerType === "mouse") e.preventDefault();
+    const st = { it, c, id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, on: false, timer: 0, type: e.pointerType };
+    this.pending = st;
+    if (e.pointerType !== "mouse") st.timer = setTimeout(() => this.begin(st), 320);
+  },
+  begin(st) {
+    if (this.pending !== st || st.on) return;
+    st.on = true; this.active = st;
+    st.c.classList.add("drag-src");
+    document.body.classList.add("dragging");
+    st.g = makeGhost(st.it);
+    document.body.append(st.g);
+    this.place(st);
+    if (Dog.isHidden()) { Dog.setHidden(false); }
+    Dog.wake();
+    Dog.el.classList.add("wants");
+    Sound.open();
+    Dog.say(Favs.has(st.it) ? "das kenn ich schon 🥰" : "OMG ist das für mich?! 🤤", 4000);
+    if (navigator.vibrate) navigator.vibrate(15);
+  },
+  place(st) {
+    const wob = Math.sin(performance.now() / 120) * 8;
+    st.g.style.transform = `translate(${st.x - 46}px, ${st.y - 46}px) rotate(${wob}deg)`;
+  },
+  overDog(x, y) {
+    if (Dog.isHidden()) return false;
+    const r = Dog.svg.getBoundingClientRect();
+    return x > r.left - 30 && x < r.right + 30 && y > r.top - 30 && y < r.bottom + 20;
+  },
+  move(e) {
+    const st = this.pending;
+    if (!st || e.pointerId !== st.id) return;
+    st.x = e.clientX; st.y = e.clientY;
+    if (!st.on) {
+      if (Math.hypot(st.x - st.x0, st.y - st.y0) > 8) {
+        if (st.type === "mouse") this.begin(st);
+        else { clearTimeout(st.timer); this.pending = null; }   // Finger bewegt = scrollen
+      }
+      return;
+    }
+    this.place(st);
+    if (Math.random() < 0.35) spawn(st.x, st.y, 1, { speed: 1, life: 500, size: [3, 6], gravity: 0.02 });
+    const near = this.overDog(st.x, st.y);
+    if (near !== Dog.el.classList.contains("near")) {
+      Dog.el.classList.toggle("near", near);
+      if (near) { Sound.happy(); Dog.say(Favs.has(st.it) ? "hab ich schon 💖" : "JAAA gib her!! 😋", 3000); }
+    }
+  },
+  end(e) {
+    const st = this.pending;
+    if (!st || e.pointerId !== st.id) return;
+    clearTimeout(st.timer);
+    this.pending = null;
+    if (!st.on) return;
+    this.active = null;
+    st.c.classList.remove("drag-src");
+    document.body.classList.remove("dragging");
+    this.suppressClick = true; setTimeout(() => { this.suppressClick = false; }, 60);
+    if (e.type !== "pointercancel" && this.overDog(st.x, st.y)) {
+      Dog.eat(st.it, st.x, st.y, st.g);
+    } else {
+      Dog.el.classList.remove("wants", "near");
+      Dog.say("ooch … 🥺", 1600);
+      const r = st.c.getBoundingClientRect();
+      Sound.close();
+      flyBack(st.g, r.left + r.width / 2, r.top + r.height / 3);
+    }
+  },
+};
+addEventListener("pointermove", (e) => Drag.move(e));
+addEventListener("pointerup", (e) => Drag.end(e));
+addEventListener("pointercancel", (e) => Drag.end(e));
+document.addEventListener("touchmove", (e) => { if (Drag.active) e.preventDefault(); }, { passive: false });
+document.addEventListener("contextmenu", (e) => { if (Drag.active || Drag.pending) e.preventDefault(); });
+
 load();
 </script>
 </body>
