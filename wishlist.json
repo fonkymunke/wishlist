@@ -122,7 +122,8 @@
     "price": "165,99€",
     "tags": [
       "Figur",
-      "Teuer"
+      "Teuer",
+      "Scale"
     ],
     "want": 3,
     "general": false,
@@ -156,5 +157,21 @@
     "general": false,
     "description": "",
     "id": "9da83b1f"
+  },
+  {
+    "title": "Scale Figure - Miku Hatsune (World Is Mine 2024 Ver.)",
+    "link": "",
+    "image": "https://www.tsoto.net/media/shop/products/19000/19304.jpg",
+    "emoji": "",
+    "price": "~150€",
+    "tags": [
+      "Figur",
+      "Teuer",
+      "Scale"
+    ],
+    "want": 4,
+    "general": true,
+    "description": "",
+    "id": "c4a8a9fb"
   }
 ]
