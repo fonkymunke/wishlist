@@ -40,5 +40,35 @@
     "general": true,
     "description": "",
     "id": "0731a1b6"
+  },
+  {
+    "title": "Meg Cosplay",
+    "link": "",
+    "image": "",
+    "emoji": "🎮",
+    "price": "",
+    "tags": [
+      "Cosplay",
+      "Unsinn"
+    ],
+    "want": 5,
+    "general": true,
+    "description": "",
+    "id": "38e112d4"
+  },
+  {
+    "title": "kei Mochizuki - G.S. Collection - Mitsuami-chan",
+    "link": "https://www.tsoto.net/Shop/28122-kei_Mochizuki_-_G_S_Collection_-_Mitsuami-chan",
+    "image": "https://www.tsoto.net/media/shop/products/28000/28122.jpg",
+    "emoji": "",
+    "price": "233",
+    "tags": [
+      "Figur",
+      "Unsinn"
+    ],
+    "want": 3,
+    "general": false,
+    "description": "",
+    "id": "e5df92e6"
   }
 ]
