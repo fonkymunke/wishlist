@@ -161,7 +161,7 @@ header { text-align: center; padding-top: 6px; }
   box-shadow: 0 6px 14px rgba(255,61,154,.4); }
 .card:hover .price { animation: wiggle .5s ease-in-out; }
 @keyframes wiggle { 25% { transform: rotate(6deg) scale(1.1); } 50% { transform: rotate(-10deg) scale(1.15); } 75% { transform: rotate(2deg); } }
-.badge-general { position: absolute; z-index: 3; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 999px; border: 2px solid #fff;
+.badge-general { position: absolute; z-index: 3; left: 10px; top: 10px; padding: 4px 10px; border-radius: 999px; border: 2px solid #fff;
   background: var(--gloss-green); color: #fff; font-size: .78rem; font-weight: 900; text-shadow: 0 1px 0 #2e8a14; }
 .ribbon { position: absolute; z-index: 5; top: 22px; left: -42px; width: 170px; transform: rotate(-38deg); text-align: center;
   padding: 4px 0; font-size: .7rem; font-weight: 900; letter-spacing: .06em; color: #fff; border-block: 2px solid #fff;
@@ -324,6 +324,34 @@ body.dragging, body.dragging * { user-select: none; -webkit-user-select: none; }
 .dog.near svg { transform: scale(1.14) translateY(-6px); }
 .dog.near .dog-panel { opacity: .3; }
 
+.want5 .badge-general { top: auto; bottom: 52px; left: 8px; }
+/* ── Alle-Karussell ─────────────────────────────────── */
+.shelf.all .shelf-head { background: var(--gloss-aqua); box-shadow: 0 10px 22px rgba(31,140,220,.3), inset 0 -3px 0 rgba(0,100,170,.2); }
+.shelf.all .shelf-head h2 { text-shadow: 0 2px 0 #1478b8; }
+.carousel { position: relative; }
+.track { display: grid; grid-auto-flow: column; grid-auto-columns: 232px; gap: 20px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding: 0 16px; padding: 14px 16px 22px; margin: -14px -16px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+  scrollbar-width: thin; scrollbar-color: #ff8cc8 rgba(255,255,255,.5); }
+.track::-webkit-scrollbar { height: 10px; }
+.track::-webkit-scrollbar-track { background: rgba(255,255,255,.55); border-radius: 5px; margin: 0 20px; }
+.track::-webkit-scrollbar-thumb { background: var(--gloss-pink); border-radius: 5px; border: 1px solid #fff; }
+.track > .card { scroll-snap-align: start; }
+.arrow { position: absolute; z-index: 8; top: calc(50% - 32px); width: 50px; height: 50px; border-radius: 50%; border: 3px solid #fff;
+  font: inherit; font-size: 1.5rem; font-weight: 900; color: #fff; text-shadow: 0 1px 0 #c21f78; background: var(--gloss-pink);
+  box-shadow: 0 8px 18px rgba(255,61,154,.45); transition: transform .25s cubic-bezier(.3,1.8,.5,1), opacity .25s; }
+.arrow:hover { transform: scale(1.15); }
+.arrow:active { transform: scale(.9); }
+.arrow.prev { left: -14px; }
+.arrow.next { right: -14px; }
+.arrow:disabled { opacity: 0; pointer-events: none; }
+@media (max-width: 560px) {
+  .track { grid-auto-columns: 44vw; gap: 12px; }
+  .arrow { width: 40px; height: 40px; font-size: 1.2rem; top: calc(50% - 26px); }
+  .arrow.prev { left: -8px; } .arrow.next { right: -8px; }
+}
+
 /* ── Sonstiges ──────────────────────────────────────── */
 .bubble-btn { position: fixed; z-index: 40; right: 18px; bottom: 18px; width: 58px; height: 58px; border-radius: 50%; border: 3px solid #fff;
   font-size: 1.5rem; background: radial-gradient(circle at 35% 28%, #fff 0, #e6f8ff 50%, #7fd4ff 100%);
@@ -349,7 +377,8 @@ footer { text-align: center; margin-top: 50px; font-weight: 900; color: #fff; te
   .desc, .ribbon, .hearts small { display: none; }
   .modal-card .desc { display: block; }
   .modal-card .hearts small { display: inline; }
-  .badge-general { bottom: auto; top: 8px; left: 8px; font-size: .7rem; padding: 3px 8px; }
+  .badge-general { top: 8px; left: 8px; font-size: .7rem; padding: 3px 8px; }
+  .want5 .badge-general { top: auto; bottom: 46px; }
   .price-filter { flex: 1 1 100%; justify-content: space-between; }
   .price-filter input { flex: 1; width: auto; }
   .toolbar { position: relative; top: 0; padding: 8px; gap: 6px; }
@@ -853,6 +882,30 @@ function shelf(name, icon, list, extraClass = "") {
       h("span", { class: "count", text: list.length })),
     h("div", { class: "grid" }, list.map((it, i) => card(it, Math.min(i, 12) * 0.06))));
 }
+function carousel(name, icon, list) {
+  const track = h("div", { class: "track" }, list.map((it, i) => card(it, Math.min(i, 8) * 0.06)));
+  const prev = h("button", { class: "arrow prev", "aria-label": "zurück", text: "‹" });
+  const next = h("button", { class: "arrow next", "aria-label": "weiter", text: "›" });
+  const step = (dir) => { Sound.click(); track.scrollBy({ left: dir * Math.max(240, track.clientWidth * 0.8), behavior: "smooth" }); };
+  prev.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  const update = () => {
+    prev.disabled = track.scrollLeft < 8;
+    next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
+  };
+  let lastSnap = 0;
+  track.addEventListener("scroll", () => {
+    update();
+    const i = Math.round(track.scrollLeft / 252);
+    if (i !== lastSnap) { lastSnap = i; Sound.tick(); }
+  }, { passive: true });
+  addEventListener("resize", update);
+  requestAnimationFrame(update);
+  return h("section", { class: "shelf all", id: "tag-Alle" },
+    h("div", { class: "shelf-head" }, h("span", { class: "shelf-icon", text: icon }), h("h2", { text: name }),
+      h("span", { class: "count", text: list.length })),
+    h("div", { class: "carousel" }, prev, track, next));
+}
 function renderChips() {
   const box = $("#chips"); box.replaceChildren();
   const make = (name, icon, n) => {
@@ -907,6 +960,7 @@ function renderShelves() {
                : state.sort.startsWith("price") && !tags.length ? "💸" : "🔎";
     if (list.length) main.append(shelf(name, icon, list, state.favOnly && !tags.length ? "favs" : ""));
   } else {
+    main.append(carousel("Alle", "✨", sortItems(state.items)));
     const favs = state.items.filter((it) => Favs.has(it));
     if (favs.length) main.append(shelf(`${DOG_NAME}s Favoriten`, "🐾", sortItems(favs), "favs"));
     const top = state.items.filter((it) => it.want === 5);
@@ -1210,7 +1264,8 @@ function favorite(it) {
     });
     if (!favShelf) {
       favShelf = shelf(`${DOG_NAME}s Favoriten`, "🐾", [it], "favs");
-      main.prepend(favShelf);
+      const allShelf = main.querySelector(".shelf.all");
+      if (allShelf) allShelf.after(favShelf); else main.prepend(favShelf);
     } else {
       favShelf.querySelector(".grid").prepend(card(it, 0));
       favShelf.querySelector(".count").textContent = favShelf.querySelectorAll(".card").length;
