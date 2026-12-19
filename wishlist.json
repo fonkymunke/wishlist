@@ -26,5 +26,19 @@
     "general": true,
     "description": "skirk",
     "id": "cc06ef5c"
+  },
+  {
+    "title": "Subway Sandwich",
+    "link": "",
+    "image": "",
+    "emoji": "🍰",
+    "price": "",
+    "tags": [
+      "Unsinn"
+    ],
+    "want": 5,
+    "general": true,
+    "description": "",
+    "id": "0731a1b6"
   }
 ]
