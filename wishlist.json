@@ -4,7 +4,7 @@
     "link": "https://www.tsoto.net/Shop/28076-Die_Tagebuecher_der_Apothekerin_-_Nendoroid_Basic_-_Maomao_(Banquet_of_the_Western_Capital_Ver)",
     "image": "https://www.tsoto.net/media/shop/products/28000/28076.jpg",
     "emoji": "",
-    "price": "37,99",
+    "price": "37,99€",
     "tags": [
       "Figur",
       "Nendoroid"
@@ -19,7 +19,7 @@
     "link": "",
     "image": "https://cdn.ezcosplay.com/media/catalog/product/s/u/super_danganronpa_dangan_ronpa_2_mikan_tsumiki_maid_cosplay_costume_dress-1.jpg",
     "emoji": "",
-    "price": "20",
+    "price": "20€",
     "tags": [
       "Cosplay"
     ],
@@ -27,5 +27,49 @@
     "general": true,
     "description": "",
     "id": "5eb5c3a4"
+  },
+  {
+    "title": "Nendoroid Basic - Miku Hatsune (3.0)",
+    "link": "https://www.tsoto.net/Shop/28026-Character_Vocal_Series_-_Nendoroid_Basic_-_Miku_Hatsune_(3_0)",
+    "image": "https://www.tsoto.net/media/shop/products/28000/28026.jpg",
+    "emoji": "",
+    "price": "31,99€",
+    "tags": [
+      "Figur",
+      "Nendoroid"
+    ],
+    "want": 2,
+    "general": false,
+    "description": "",
+    "id": "2427f406"
+  },
+  {
+    "title": "Nendoroid Celestia Ludenberg",
+    "link": "https://www.goodsmile.com/en/product/1143260/Nendoroid+Celestia+Ludenberg",
+    "image": "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143260/ds3A2JvgNWryQ6UnpMtTEFBm7jZeYb0R.jpg",
+    "emoji": "",
+    "price": "45,18+ €",
+    "tags": [
+      "Figur",
+      "Nendoroid"
+    ],
+    "want": 5,
+    "general": false,
+    "description": "",
+    "id": "b0b4506f"
+  },
+  {
+    "title": "Desktop Cute - Miku Hatsune (Sakura)",
+    "link": "https://www.tsoto.net/Shop/28004-Character_Vocal_Series_-_Desktop_Cute_-_Miku_Hatsune_(Sakura)_(Cherry_Cushion)",
+    "image": "https://www.tsoto.net/media/shop/products/28000/28004.jpg",
+    "emoji": "",
+    "price": "19,99€",
+    "tags": [
+      "Figur"
+    ],
+    "want": 2,
+    "general": false,
+    "description": "",
+    "id": "b9b9a6c2"
   }
 ]
