@@ -5,10 +5,26 @@
     "image": "https://www.tsoto.net/media/shop/products/28000/28120.jpg",
     "emoji": "",
     "price": "10001010",
-    "category": "Figur",
     "want": 5,
     "general": false,
     "description": "100 uminigis",
-    "id": "d3584691"
+    "id": "d3584691",
+    "tags": [
+      "Figur"
+    ]
+  },
+  {
+    "title": "Skirk Cosplay",
+    "link": "",
+    "image": "",
+    "emoji": "💎",
+    "price": "",
+    "tags": [
+      "Cosplay"
+    ],
+    "want": 3,
+    "general": true,
+    "description": "skirk",
+    "id": "cc06ef5c"
   }
 ]
