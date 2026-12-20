@@ -372,6 +372,64 @@ body.dragging, body.dragging * { user-select: none; -webkit-user-select: none; }
 .newsletter.done { animation: nlpop .6s cubic-bezier(.3,1.6,.5,1); }
 @keyframes nlpop { 40% { transform: scale(1.04); } }
 
+/* ── Newsletter-Knopf & Brief-Animation ─────────────── */
+.nl { width: min(560px, 100%); margin: 14px auto 0; }
+.nl-toggle { position: relative; overflow: hidden; font: inherit; font-weight: 900; font-size: 1.12rem; color: #fff; padding: 12px 26px;
+  border-radius: 999px; border: 3px solid #fff; background: var(--gloss-pink); text-shadow: 0 1px 0 #c21f78;
+  box-shadow: 0 10px 24px rgba(255,61,154,.45), inset 0 -3px 0 rgba(180,20,100,.25);
+  animation: nlfloat 3s ease-in-out infinite; transition: scale .25s cubic-bezier(.3,1.8,.5,1); }
+.nl-toggle:hover { scale: 1.07; }
+.nl-toggle:active { scale: .94; }
+.nl-toggle::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; transform: skewX(-20deg);
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.75), transparent); animation: sweep 3.4s ease-in-out infinite; }
+@keyframes sweep { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+@keyframes nlfloat { 50% { transform: translateY(-4px); } }
+.nl-toggle .env { display: inline-block; animation: bob 2.2s ease-in-out infinite; }
+.nl-toggle .chev { display: inline-block; margin-left: 4px; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.nl.open .nl-toggle .chev { transform: rotate(180deg); }
+.nl-toggle.subscribed { background: var(--gloss-green); text-shadow: 0 1px 0 #2e8a14; box-shadow: 0 10px 24px rgba(79,191,46,.4); }
+.nl-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .5s cubic-bezier(.3,1.25,.5,1), opacity .3s; }
+.nl.open .nl-panel { grid-template-rows: 1fr; opacity: 1; }
+.nl-inner { overflow: hidden; min-height: 0; padding: 0 6px; }
+.nl .newsletter { margin: 12px auto 6px; }
+.nl .newsletter .consent { font-size: .8rem; }
+.nl .newsletter.sent > :not(.nl-msg) { display: none; }
+.nl-msg a { color: var(--pink); }
+
+.mail-fx { position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; align-content: center; gap: 18px; pointer-events: none;
+  background: radial-gradient(circle, rgba(255,214,236,.75), rgba(255,214,236,0) 60%); }
+.mail-fx[hidden] { display: none; }
+.mail-fx.play { animation: mfbg 3s ease both; }
+@keyframes mfbg { 0% { opacity: 0; } 10%, 75% { opacity: 1; } 100% { opacity: 0; } }
+.mf-env { position: relative; width: 200px; height: 132px; perspective: 600px; filter: drop-shadow(0 16px 24px rgba(255,61,154,.4)); }
+.mail-fx.play .mf-env { animation: envIn .5s cubic-bezier(.3,1.7,.5,1) both, envOut .85s 2s cubic-bezier(.5,0,.8,.4) forwards; }
+@keyframes envIn { from { transform: scale(0) rotate(-20deg); } }
+@keyframes envOut { 0% { transform: none; } 25% { transform: translateY(14px) scale(1.05); } 100% { transform: translate(40vw, -70vh) rotate(25deg) scale(.25); opacity: 0; } }
+.mf-back, .mf-front, .mf-flap { position: absolute; left: 0; width: 100%; }
+.mf-back { top: 0; height: 100%; border-radius: 14px; background: linear-gradient(180deg, #ff9fd0, #ff6fb8); border: 3px solid #fff; z-index: 1; }
+.mf-front { bottom: 0; height: 100%; z-index: 3; border-radius: 14px; border: 3px solid #fff; border-top: none;
+  background: linear-gradient(180deg, #ffd1ea 0%, #ffb3da 49%, #ff9fd0 50%, #ffc2e2 100%);
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%); }
+.mf-flap { top: 0; height: 62%; z-index: 1; transform-origin: 50% 0; transform: rotateX(180deg);
+  background: linear-gradient(180deg, #ff8cc8, #ff5fae); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.mail-fx.play .mf-flap { animation: flapClose .45s 1s cubic-bezier(.5,0,.3,1.3) both; }
+@keyframes flapClose { from { transform: rotateX(180deg); z-index: 1; } to { transform: rotateX(0); z-index: 4; } }
+.mf-letter { position: absolute; z-index: 2; left: 14px; right: 14px; top: 10px; height: 112px; border-radius: 10px; background: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,.08); display: grid; place-items: center; align-content: center; gap: 2px; color: var(--pink);
+  font-size: .9rem; transform: translateY(-150px); }
+.mf-letter span { font-size: 2rem; }
+.mail-fx.play .mf-letter { animation: letterIn .6s .35s cubic-bezier(.5,0,.3,1.2) both; }
+@keyframes letterIn { from { transform: translateY(-150px) rotate(-6deg); } to { transform: translateY(0); } }
+.mf-seal { position: absolute; z-index: 5; left: 50%; top: 52%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1.5rem; border: 3px solid #fff; transform: scale(0);
+  background: radial-gradient(circle at 35% 28%, #fffbe0 0, #ffd84d 45%, #ffaa00 100%); box-shadow: 0 4px 12px rgba(255,170,0,.5); }
+.mail-fx.play .mf-seal { animation: sealPop .5s 1.4s cubic-bezier(.3,1.9,.5,1) both; }
+@keyframes sealPop { from { transform: scale(0) rotate(-90deg); } to { transform: scale(1) rotate(0); } }
+.mf-text { font-family: "Mochiy Pop One", sans-serif; font-size: clamp(1.8rem, 6vw, 2.6rem); color: #fff; opacity: 0;
+  text-shadow: 0 3px 0 #ff2d95, 0 0 18px rgba(255,61,154,.6); }
+.mail-fx.play .mf-text { animation: mfText 2.4s 1.35s ease both; }
+@keyframes mfText { 0% { opacity: 0; transform: scale(.4); } 18% { opacity: 1; transform: scale(1.15); } 30% { transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-20px); } }
+
 /* ── Sonstiges ──────────────────────────────────────── */
 .bubble-btn { position: fixed; z-index: 40; right: 18px; bottom: 18px; width: 58px; height: 58px; border-radius: 50%; border: 3px solid #fff;
   font-size: 1.5rem; background: radial-gradient(circle at 35% 28%, #fff 0, #e6f8ff 50%, #7fd4ff 100%);
@@ -431,15 +489,19 @@ footer { text-align: center; margin-top: 50px; font-weight: 900; color: #fff; te
     <div class="updated" id="updated"><span class="dot"></span><span id="updated-text">zuletzt aktualisiert: lade …</span></div>
     <h1 id="title" title="klick mich ♡">Wunschliste</h1>
     <p class="sub">☁️ ₊˚⊹♡ alles was ich mir wünsch ♡⊹˚₊ ☁️</p>
+    <div class="nl" id="nl">
+      <button class="nl-toggle" id="nl-toggle" aria-expanded="false" aria-controls="nl-panel"><span class="env">💌</span> Wunschliste abonnieren <span class="chev">▾</span></button>
+      <div class="nl-panel" id="nl-panel"><div class="nl-inner">
+        <form class="newsletter" id="newsletter" method="post" target="nl-frame">
+          <input type="email" name="email" id="nl-email" placeholder="deine@email.de" autocomplete="email" required aria-label="E-Mail-Adresse">
+          <button class="btn pink" type="submit">abonnieren ♡</button>
+          <label class="consent"><input type="checkbox" id="nl-ok" required><span>ok, meine Mail geht an follow.it</span></label>
+          <div class="nl-msg" id="nl-msg" role="status"></div>
+        </form>
+      </div></div>
+      <iframe name="nl-frame" title="Newsletter" hidden></iframe>
+    </div>
     <div class="stats" id="stats"></div>
-    <form class="newsletter" id="newsletter" method="post" target="_blank" rel="noopener">
-      <div class="nl-title"><span class="env">💌</span> Neue Wünsche per Mail bekommen ✨</div>
-      <input type="email" name="email" id="nl-email" placeholder="deine@email.de" autocomplete="email" required aria-label="E-Mail-Adresse">
-      <button class="btn pink" type="submit">abonnieren ♡</button>
-      <label class="consent"><input type="checkbox" id="nl-ok" required>
-        <span>Ich bin einverstanden, dass meine E-Mail an <b>follow.it</b> geht, das die Benachrichtigungen verschickt. Abmelden geht jederzeit per Link in jeder Mail.</span></label>
-      <div class="nl-msg" id="nl-msg" role="status"></div>
-    </form>
     <div class="hint" id="hint">💡 zieh einen Wunsch zu Mochi 🐶 → er frisst ihn &amp; er wird Favorit ✨</div>
   </header>
 
@@ -532,6 +594,16 @@ footer { text-align: center; margin-top: 50px; font-weight: 900; color: #fff; te
   </div>
 </div>
 <button class="bubble-btn dog-call" id="dog-call" aria-label="Hund zurückholen" hidden>🐶</button>
+<div class="mail-fx" id="mail-fx" hidden aria-hidden="true">
+  <div class="mf-env">
+    <div class="mf-back"></div>
+    <div class="mf-flap"></div>
+    <div class="mf-letter"><span>💖</span><b>Wunsch-Post</b></div>
+    <div class="mf-front"></div>
+    <div class="mf-seal">💗</div>
+  </div>
+  <div class="mf-text">abonniert! ♡</div>
+</div>
 <canvas id="fx"></canvas>
 
 <script>
@@ -910,7 +982,7 @@ function shelf(name, icon, list, extraClass = "") {
       h("span", { class: "count", text: list.length })),
     h("div", { class: "grid" }, list.map((it, i) => card(it, Math.min(i, 12) * 0.06))));
 }
-function carousel(name, icon, list) {
+function carousel(name, icon, list, extraClass = "") {
   const track = h("div", { class: "track" }, list.map((it, i) => card(it, Math.min(i, 8) * 0.06)));
   const prev = h("button", { class: "arrow prev", "aria-label": "zurück", text: "‹" });
   const next = h("button", { class: "arrow next", "aria-label": "weiter", text: "›" });
@@ -929,7 +1001,7 @@ function carousel(name, icon, list) {
   }, { passive: true });
   addEventListener("resize", update);
   requestAnimationFrame(update);
-  return h("section", { class: "shelf all", id: "tag-Alle" },
+  return h("section", { class: "shelf " + extraClass, id: "tag-" + encodeURIComponent(name) },
     h("div", { class: "shelf-head" }, h("span", { class: "shelf-icon", text: icon }), h("h2", { text: name }),
       h("span", { class: "count", text: list.length })),
     h("div", { class: "carousel" }, prev, track, next));
@@ -988,12 +1060,12 @@ function renderShelves() {
                : state.sort.startsWith("price") && !tags.length ? "💸" : "🔎";
     if (list.length) main.append(shelf(name, icon, list, state.favOnly && !tags.length ? "favs" : ""));
   } else {
-    main.append(carousel("Alle", "✨", sortItems(state.items)));
+    main.append(carousel("Alle", "✨", sortItems(state.items), "all"));
     const favs = state.items.filter((it) => Favs.has(it));
-    if (favs.length) main.append(shelf(`${DOG_NAME}s Favoriten`, "🐾", sortItems(favs), "favs"));
+    if (favs.length) main.append(carousel(`${DOG_NAME}s Favoriten`, "🐾", sortItems(favs), "favs"));
     const top = state.items.filter((it) => it.want === 5);
-    if (top.length) main.append(shelf("OMG MUSS HABEN", "🔥", sortItems(top), "top"));
-    for (const [t, list] of groups()) main.append(shelf(t, tagIcon(t), sortItems(list)));
+    if (top.length) main.append(carousel("OMG MUSS HABEN", "🔥", sortItems(top), "top"));
+    for (const [t, list] of groups()) main.append(carousel(t, tagIcon(t), sortItems(list)));
   }
   if (!main.children.length) {
     main.append(h("div", { class: "empty" }, h("span", { class: "big", text: "🥺" }), "nix gefunden … probier was anderes ✨"));
@@ -1292,11 +1364,11 @@ function favorite(it) {
       if (anchor && before != null) scrollBy({ top: anchor.getBoundingClientRect().top - before, behavior: "instant" });
     });
     if (!favShelf) {
-      favShelf = shelf(`${DOG_NAME}s Favoriten`, "🐾", [it], "favs");
+      favShelf = carousel(`${DOG_NAME}s Favoriten`, "🐾", [it], "favs");
       const allShelf = main.querySelector(".shelf.all");
       if (allShelf) allShelf.after(favShelf); else main.prepend(favShelf);
     } else {
-      favShelf.querySelector(".grid").prepend(card(it, 0));
+      const tr = favShelf.querySelector(".track, .grid"); tr.prepend(card(it, 0)); tr.dispatchEvent(new Event("scroll"));
       favShelf.querySelector(".count").textContent = favShelf.querySelectorAll(".card").length;
     }
   }
@@ -1459,25 +1531,66 @@ document.addEventListener("contextmenu", (e) => { if (Drag.active || Drag.pendin
 // ↓ Hier die Formular-Adresse aus deinem follow.it-Konto eintragen (steht im "action" vom Formular-Code)
 const NEWSLETTER_ACTION = "https://api.follow.it/subscription-form/eTk0U1plNHVTS3JmSGtPc05iVW12QWlnSS8wUXRna2g5Yjl1bVNSMld5K2tQQ2hTSGN6SklXUjhVYU5EVzcwWUNKRXdYc2ZhYXlUZDN5RUJwa0VmaTYzZG52THVyM293VGwwdjMwRHNhNmxBUGJvaC9JaEl3NDVJbEptN25rUEF8T0ttT2YvQVhIRDJFYThtaVlYbktuRktDRUN3TE9NZjFqeEFuak96d2Y3ST0=/8";
 (() => {
-  const form = $("#newsletter"), msg = $("#nl-msg");
+  const nl = $("#nl"), toggle = $("#nl-toggle"), form = $("#newsletter"), msg = $("#nl-msg"), fx = $("#mail-fx");
+  const subscribed = () => { try { return localStorage.getItem("wl-sub") === "1"; } catch { return false; } };
+  const label = () => {
+    toggle.classList.toggle("subscribed", subscribed());
+    toggle.firstElementChild.nextSibling.textContent = subscribed() ? " abonniert ♡ " : " Wunschliste abonnieren ";
+  };
   if (NEWSLETTER_ACTION) form.action = NEWSLETTER_ACTION;
+  label();
+  toggle.addEventListener("click", () => {
+    const open = !nl.classList.contains("open");
+    nl.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open);
+    if (open) {
+      form.classList.remove("sent"); msg.textContent = "";
+      Sound.open();
+      const r = toggle.getBoundingClientRect();
+      spawn(r.left + r.width / 2, r.top + r.height / 2, 8, { chars: ["💌", "✨", "💗"], speed: 3.5 });
+      setTimeout(() => $("#nl-email").focus({ preventScroll: true }), 350);
+    } else Sound.close();
+  });
   form.addEventListener("submit", (e) => {
     if (!NEWSLETTER_ACTION) {
       e.preventDefault();
-      msg.style.color = "#d02f80";
-      msg.textContent = "🥺 der Newsletter ist noch nicht ganz eingerichtet – bald!";
+      msg.style.color = "#d02f80"; msg.textContent = "🥺 noch nicht eingerichtet – bald!";
       return;
     }
-    // Formular wird in einem neuen Tab an follow.it geschickt → dort ggf. bestätigen
-    Sound.chime();
-    const r = form.getBoundingClientRect();
-    spawn(r.left + r.width / 2, r.top + r.height / 2, 18, { chars: ["💌", "💖", "✨", "📬"], speed: 6, life: 1400, size: [6, 11] });
-    form.classList.remove("done"); void form.offsetWidth; form.classList.add("done");
-    msg.style.color = "";
-    msg.textContent = "📬 yay! schau gleich in dein Postfach und bestätige die Mail 💖";
-    if (!Dog.isHidden()) { Dog.mood("happy", 1600); Dog.say("yay, ein neuer fan!! 💌🐾", 3000); }
-    setTimeout(() => { $("#nl-email").value = ""; $("#nl-ok").checked = false; }, 300);
+    // Anmeldung geht unsichtbar an follow.it (verstecktes iframe) → hier läuft die Animation
+    const email = $("#nl-email").value;
+    playMail();
+    setTimeout(() => {
+      form.classList.add("sent");
+      msg.style.color = "";
+      msg.replaceChildren("📬 yay! jetzt nur noch die Mail von follow.it bestätigen 💖 ",
+        h("a", { href: "#", text: "keine Mail bekommen? ↗", onclick: (ev) => {
+          ev.preventDefault();
+          const f = h("form", { action: NEWSLETTER_ACTION, method: "post", target: "_blank" }, h("input", { type: "hidden", name: "email", value: email }));
+          document.body.append(f); f.submit(); f.remove();
+        } }));
+      try { localStorage.setItem("wl-sub", "1"); } catch {}
+      label();
+      $("#nl-email").value = ""; $("#nl-ok").checked = false;
+    }, REDUCED ? 50 : 2900);
   });
+  function playMail() {
+    fx.hidden = false;
+    fx.classList.remove("play"); void fx.offsetWidth; fx.classList.add("play");
+    const at = (ms, fn) => setTimeout(fn, REDUCED ? 0 : ms);
+    const center = () => { const r = fx.querySelector(".mf-env").getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+    Sound.tone({ f: 660, to: 1320, d: 0.15, type: "triangle", v: 0.08 });
+    at(350, () => Sound.tone({ f: 300, to: 900, d: 0.4, v: 0.05 }));
+    at(1050, () => { Sound.tone({ f: 420, to: 260, d: 0.08, type: "square", v: 0.03 }); });
+    at(1450, () => { Sound.chime(); const [x, y] = center(); spawn(x, y, 22, { chars: ["💖", "💗", "✨", "⭐", "💌"], speed: 7, life: 1500, size: [6, 12] }); });
+    at(2000, () => {
+      Sound.tone({ f: 400, to: 2000, d: 0.6, v: 0.06 });
+      let n = 0;
+      const trail = setInterval(() => { const [x, y] = center(); spawn(x, y, 3, { speed: 1.5, life: 700, size: [3, 6], gravity: 0.02 }); if (++n > 16) clearInterval(trail); }, 50);
+    });
+    at(2950, () => { fx.hidden = true; fx.classList.remove("play"); });
+    if (!Dog.isHidden()) at(1500, () => { Dog.mood("happy", 1800); Dog.say("yay, ein neuer fan!! 💌🐾", 3200); });
+  }
 })();
 
 // Link aus der Mail (…#w-<id>) öffnet den Wunsch direkt
