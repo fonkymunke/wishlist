@@ -1457,7 +1457,7 @@ document.addEventListener("contextmenu", (e) => { if (Drag.active || Drag.pendin
 
 /* ── Newsletter (follow.it verschickt die Mails, sobald feed.xml neue Wünsche hat) ── */
 // ↓ Hier die Formular-Adresse aus deinem follow.it-Konto eintragen (steht im "action" vom Formular-Code)
-const NEWSLETTER_ACTION = "";
+const NEWSLETTER_ACTION = "https://api.follow.it/subscription-form/eTk0U1plNHVTS3JmSGtPc05iVW12QWlnSS8wUXRna2g5Yjl1bVNSMld5K2tQQ2hTSGN6SklXUjhVYU5EVzcwWUNKRXdYc2ZhYXlUZDN5RUJwa0VmaTYzZG52THVyM293VGwwdjMwRHNhNmxBUGJvaC9JaEl3NDVJbEptN25rUEF8T0ttT2YvQVhIRDJFYThtaVlYbktuRktDRUN3TE9NZjFqeEFuak96d2Y3ST0=/8";
 (() => {
   const form = $("#newsletter"), msg = $("#nl-msg");
   if (NEWSLETTER_ACTION) form.action = NEWSLETTER_ACTION;
