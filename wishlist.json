@@ -16,19 +16,49 @@
     "added": "2026-12-20T00:18:12+00:00"
   },
   {
-    "title": "Mikan Tsumiki Cosplay",
-    "link": "",
-    "image": "https://cdn.ezcosplay.com/media/catalog/product/s/u/super_danganronpa_dangan_ronpa_2_mikan_tsumiki_maid_cosplay_costume_dress-1.jpg",
+    "id": "0001bbb8",
+    "type": "set",
+    "title": "Mikan Tsumiki Cosplay Set",
     "emoji": "",
-    "price": "20€",
     "tags": [
       "Cosplay"
     ],
     "want": 3,
-    "general": true,
     "description": "",
-    "id": "5eb5c3a4",
-    "added": "2026-12-20T00:18:12+00:00"
+    "added": "2026-12-20T01:03:42+00:00",
+    "items": [
+      {
+        "title": "Mikan Tsumiki Cosplay",
+        "link": "",
+        "image": "https://cdn.ezcosplay.com/media/catalog/product/s/u/super_danganronpa_dangan_ronpa_2_mikan_tsumiki_maid_cosplay_costume_dress-1.jpg",
+        "emoji": "",
+        "price": "20€",
+        "tags": [
+          "Cosplay"
+        ],
+        "want": 3,
+        "general": true,
+        "description": "",
+        "id": "5eb5c3a4",
+        "added": "2026-12-20T00:18:12+00:00"
+      },
+      {
+        "title": "Mikan Tsumiki Cosplay Wig",
+        "link": "",
+        "image": "https://dokidokicos.com/cdn/shop/files/210702024411.jpg?v=1763534870&width=1220",
+        "emoji": "",
+        "price": "15€",
+        "tags": [
+          "Cosplay"
+        ],
+        "want": 3,
+        "general": false,
+        "description": "",
+        "id": "930e37a0",
+        "added": "2026-12-20T01:03:27+00:00"
+      }
+    ],
+    "price": "35,00 €"
   },
   {
     "title": "Nendoroid Basic - Miku Hatsune (3.0)",
