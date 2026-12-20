@@ -430,6 +430,35 @@ body.dragging, body.dragging * { user-select: none; -webkit-user-select: none; }
 .mail-fx.play .mf-text { animation: mfText 2.4s 1.35s ease both; }
 @keyframes mfText { 0% { opacity: 0; transform: scale(.4); } 18% { opacity: 1; transform: scale(1.15); } 30% { transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-20px); } }
 
+/* ── Sets (Instagram-Collage) ─────────────────────── */
+.collage { position: absolute; inset: 8px; z-index: 1; display: grid; gap: 6px; }
+.collage.n1 { grid-template: 1fr / 1fr; }
+.collage.n2 { grid-template: 1fr / 1fr 1fr; }
+.collage.n3, .collage.n4 { grid-template: 1fr 1fr / 1fr 1fr; }
+.collage.n3 .cell:first-child { grid-row: span 2; }
+.cell { position: relative; min-width: 0; min-height: 0; overflow: hidden; display: grid; place-items: center; border-radius: 16px;
+  border: 2px solid #fff; background: radial-gradient(circle at 50% 40%, #fff, #e6f8ff); box-shadow: inset 0 0 0 1px rgba(168,228,255,.6); }
+.pic .cell img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
+.cemoji { font-size: clamp(1.6rem, 4vw, 2.5rem); line-height: 1; }
+.collage.n1 .cemoji, .collage.n2 .cemoji, .collage.n3 .cell:first-child .cemoji { font-size: clamp(2.4rem, 6vw, 3.6rem); }
+.more { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(255,61,154,.55); color: #fff;
+  font-weight: 900; font-size: 1.6rem; text-shadow: 0 2px 0 #c21f78; }
+.badge-set { position: absolute; z-index: 3; left: 10px; top: 10px; padding: 4px 10px; border-radius: 999px; border: 2px solid #fff;
+  background: var(--gloss-aqua); color: #fff; font-size: .78rem; font-weight: 900; text-shadow: 0 1px 0 #1478b8; }
+.want5 .badge-set { top: auto; bottom: 52px; left: 8px; }
+.set-parts { font-size: .78rem; font-weight: 800; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.set-total { font-size: 1.1rem; font-weight: 900; color: var(--pink); }
+.members { display: grid; gap: 8px; }
+.member { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 18px; border: 2px solid #fff;
+  background: linear-gradient(180deg, #fff, #eefaff); box-shadow: 0 4px 10px rgba(31,140,220,.12); }
+.member .thumb { flex: none; width: 54px; height: 54px; border-radius: 14px; overflow: hidden; display: grid; place-items: center;
+  font-size: 1.6rem; border: 2px solid #fff; background: radial-gradient(circle at 35% 28%, #fff, #e6f8ff 55%, #bfe9ff); }
+.member .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.member .mt { flex: 1; min-width: 0; font-weight: 900; font-size: .92rem; line-height: 1.3; }
+.member .mt small { display: block; color: var(--pink); font-size: .82rem; }
+.member .mt .mdesc { font-weight: 600; color: #6a5a8a; font-size: .78rem; white-space: pre-wrap; }
+.member .btn { flex: none; padding: 7px 11px; font-size: .9rem; }
+
 /* ── Sonstiges ──────────────────────────────────────── */
 .bubble-btn { position: fixed; z-index: 40; right: 18px; bottom: 18px; width: 58px; height: 58px; border-radius: 50%; border: 3px solid #fff;
   font-size: 1.5rem; background: radial-gradient(circle at 35% 28%, #fff 0, #e6f8ff 50%, #7fd4ff 100%);
@@ -649,13 +678,54 @@ function tagIcon(tag) {
 }
 function normalize(it, i) {
   const prio = { hoch: 5, mittel: 3, niedrig: 1 }[it.prio];
-  return {
+  const base = {
     ...it, idx: i,
     title: String(it.title || "✨ Wunsch ✨"),
     tags: Array.isArray(it.tags) ? it.tags.filter(Boolean) : (it.category ? [it.category] : []),
     want: Math.min(5, Math.max(1, parseInt(it.want ?? prio ?? 3, 10) || 3)),
     priceNum: priceValue(it.price),
   };
+  if (it.type === "set") {                      // 🧩 Set: Preis = Summe der Teile
+    const members = (Array.isArray(it.items) ? it.items : []).map((m, k) => normalize(m, k));
+    const vals = members.map((m) => m.priceNum), known = vals.filter((v) => v != null);
+    const sum = known.reduce((a, b) => a + b, 0);
+    Object.assign(base, {
+      isSet: true, members, link: "", general: false, emoji: it.emoji || "🧩",
+      priceNum: known.length ? sum : null,
+      price: known.length ? (known.length < vals.length ? "ab " : "") + sum.toLocaleString("de-DE", { style: "currency", currency: "EUR" }) : "",
+      image: (members.find((m) => safeUrl(m.image)) || {}).image || "",
+    });
+  }
+  return base;
+}
+function collage(members) {
+  const n = members.length;
+  return h("div", { class: `collage n${Math.max(1, Math.min(n, 4))}` }, members.slice(0, 4).map((m, i) => {
+    const cell = h("div", { class: "cell" });
+    const emo = () => h("span", { class: "cemoji", text: m.emoji || "🎁" });
+    const img = safeUrl(m.image);
+    if (img) {
+      const im = h("img", { src: img, alt: m.title, loading: "lazy", referrerpolicy: "no-referrer", draggable: "false" });
+      im.addEventListener("error", () => im.replaceWith(emo()));
+      cell.append(im);
+    } else cell.append(emo());
+    if (i === 3 && n > 4) cell.append(h("span", { class: "more", text: `+${n - 4}` }));
+    return cell;
+  }));
+}
+function memberRow(m) {
+  const img = safeUrl(m.image), link = safeUrl(m.link);
+  const thumb = h("div", { class: "thumb" });
+  if (img) {
+    const im = h("img", { src: img, alt: "", loading: "lazy", referrerpolicy: "no-referrer" });
+    im.addEventListener("error", () => im.replaceWith(m.emoji || "🎁"));
+    thumb.append(im);
+  } else thumb.append(m.emoji || "🎁");
+  return h("div", { class: "member" }, thumb,
+    h("div", { class: "mt" }, m.title, m.price ? h("small", { text: m.price }) : null,
+      m.description ? h("div", { class: "mdesc", text: m.description }) : null),
+    link ? h("a", { class: "btn", href: link, target: "_blank", rel: "noopener", title: "Zum Shop", text: "🛍️" })
+         : h("a", { class: "btn pink", href: SEARCH_URL + encodeURIComponent(m.title), target: "_blank", rel: "noopener", title: "Suchen", text: "🔎" }));
 }
 function relTime(d) {
   const s = Math.round((Date.now() - d) / 1000);
@@ -892,7 +962,7 @@ const Favs = (() => {
 function sortItems(list) {
   const by = {
     want: (a, b) => b.want - a.want || a.title.localeCompare(b.title, "de"),
-    new: (a, b) => b.idx - a.idx,
+    new: (a, b) => String(b.added || "").localeCompare(String(a.added || "")) || b.idx - a.idx,
     "price-asc": (a, b) => (a.priceNum ?? Infinity) - (b.priceNum ?? Infinity),
     "price-desc": (a, b) => (b.priceNum ?? -1) - (a.priceNum ?? -1),
     name: (a, b) => a.title.localeCompare(b.title, "de"),
@@ -901,7 +971,8 @@ function sortItems(list) {
 }
 function matches(it) {
   if (!state.q) return true;
-  const hay = [it.title, it.description, it.price, ...it.tags].join(" ").toLowerCase();
+  const hay = [it.title, it.description, it.price, ...it.tags,
+    ...(it.members || []).flatMap((m) => [m.title, m.description])].join(" ").toLowerCase();
   return state.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w));
 }
 function groups() {
@@ -918,6 +989,12 @@ function hearts(n) {
     h("small", { text: WANT_TEXT[n] }));
 }
 function picture(it, big = false) {
+  if (it.isSet) {
+    const pic = h("div", { class: "pic" }, collage(it.members));
+    if (it.price) pic.append(h("span", { class: "price", text: it.price }));
+    pic.append(h("span", { class: "badge-set", text: `🧩 Set · ${it.members.length} Teile` }));
+    return pic;
+  }
   const pic = h("div", { class: "pic" });
   const img = safeUrl(it.image);
   const fallback = () => h("span", { class: "emoji", text: it.emoji || "🎁" });
@@ -931,6 +1008,7 @@ function picture(it, big = false) {
   return pic;
 }
 function actions(it) {
+  if (it.isSet) return h("div", { class: "actions" }, h("button", { class: "btn pink", type: "button", text: "🧩 Set ansehen" }));
   const link = safeUrl(it.link);
   const box = h("div", { class: "actions" });
   if (link) box.append(h("a", { class: "btn", href: link, target: "_blank", rel: "noopener", text: "🛍️ Zum Shop" }));
@@ -945,6 +1023,7 @@ function card(it, delay) {
     picture(it),
     h("div", { class: "info" },
       h("h3", { text: it.title }),
+      it.isSet ? h("div", { class: "set-parts", text: "🧩 " + it.members.map((m) => m.title).join(" · ") }) : null,
       hearts(it.want),
       it.tags.length ? h("div", { class: "tags" }, it.tags.map((t) => h("span", { class: "tag", text: "#" + t }))) : null,
       it.description ? h("p", { class: "desc", text: it.description }) : null,
@@ -1096,7 +1175,8 @@ function openModal(it) {
       it.tags.length ? h("div", { class: "tags" }, it.tags.map((t) => h("span", { class: "tag", text: "#" + t }))) : null,
       it.general ? h("p", { class: "desc", text: "🌍 Egal welche Version – Hauptsache sowas! ♡" }) : null,
       it.description ? h("p", { class: "desc", text: it.description }) : null,
-      actions(it),
+      it.isSet ? h("div", { class: "set-total", text: `💸 Gesamt: ${it.price || "–"} · ${it.members.length} Teile` }) : null,
+      it.isSet ? h("div", { class: "members" }, it.members.map(memberRow)) : actions(it),
       Favs.has(it)
         ? h("button", { class: "btn", onclick: () => { closeModal(); unfavorite(it); }, text: "💔 kein Favorit mehr" })
         : h("button", { class: "btn green", onclick: () => {
@@ -1597,7 +1677,8 @@ const NEWSLETTER_ACTION = "https://api.follow.it/subscription-form/eTk0U1plNHVTS
 function openFromHash() {
   const m = location.hash.match(/^#w-(.+)$/);
   if (!m) return;
-  const it = state.items.find((x) => String(x.id) === decodeURIComponent(m[1]));
+  const id = decodeURIComponent(m[1]);
+  const it = state.items.find((x) => String(x.id) === id) || state.items.find((x) => x.isSet && x.members.some((y) => String(y.id) === id));
   if (it) setTimeout(() => openModal(it), 400);
 }
 addEventListener("hashchange", openFromHash);
