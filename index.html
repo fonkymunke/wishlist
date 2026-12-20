@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>✧ Wunschliste ✧</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💖%3C/text%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="Wunschliste – neue Wünsche" href="feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -352,6 +353,25 @@ body.dragging, body.dragging * { user-select: none; -webkit-user-select: none; }
   .arrow.prev { left: -8px; } .arrow.next { right: -8px; }
 }
 
+/* ── Newsletter ─────────────────────────────────────── */
+.newsletter { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; width: min(640px, 100%);
+  margin: 16px auto 0; padding: 12px 14px; border-radius: 28px; background: var(--glass); border: 2px solid #fff;
+  box-shadow: 0 10px 26px rgba(255,61,154,.22), inset 0 -3px 0 rgba(255,179,218,.6); position: relative; }
+.newsletter .nl-title { flex: 1 1 100%; font-weight: 900; color: var(--pink); font-size: 1.02rem; }
+.newsletter .nl-title .env { display: inline-block; animation: bob 2.2s ease-in-out infinite; }
+.newsletter input[type=email] { flex: 1 1 220px; min-width: 0; font: inherit; font-weight: 800; color: var(--ink); padding: 9px 16px;
+  border: 2px solid #ffc2e2; border-radius: 999px; background: linear-gradient(180deg, #fff6fb, #fff 45%); outline: none;
+  transition: border-color .2s, box-shadow .2s; }
+.newsletter input[type=email]:focus { border-color: var(--pink2); box-shadow: 0 0 0 4px rgba(255,140,200,.3); }
+.newsletter .btn { flex: 0 0 auto; padding: 9px 18px; }
+.newsletter .consent { flex: 1 1 100%; display: flex; gap: 8px; align-items: flex-start; justify-content: center; text-align: left;
+  font-size: .76rem; font-weight: 700; color: #7a6a98; cursor: var(--cur-pointer); }
+.newsletter .consent input { accent-color: var(--pink); margin-top: 2px; }
+.newsletter .nl-msg { flex: 1 1 100%; font-weight: 900; color: #2e8a14; font-size: .9rem; }
+.newsletter .nl-msg:empty { display: none; }
+.newsletter.done { animation: nlpop .6s cubic-bezier(.3,1.6,.5,1); }
+@keyframes nlpop { 40% { transform: scale(1.04); } }
+
 /* ── Sonstiges ──────────────────────────────────────── */
 .bubble-btn { position: fixed; z-index: 40; right: 18px; bottom: 18px; width: 58px; height: 58px; border-radius: 50%; border: 3px solid #fff;
   font-size: 1.5rem; background: radial-gradient(circle at 35% 28%, #fff 0, #e6f8ff 50%, #7fd4ff 100%);
@@ -412,6 +432,14 @@ footer { text-align: center; margin-top: 50px; font-weight: 900; color: #fff; te
     <h1 id="title" title="klick mich ♡">Wunschliste</h1>
     <p class="sub">☁️ ₊˚⊹♡ alles was ich mir wünsch ♡⊹˚₊ ☁️</p>
     <div class="stats" id="stats"></div>
+    <form class="newsletter" id="newsletter" method="post" target="_blank" rel="noopener">
+      <div class="nl-title"><span class="env">💌</span> Neue Wünsche per Mail bekommen ✨</div>
+      <input type="email" name="email" id="nl-email" placeholder="deine@email.de" autocomplete="email" required aria-label="E-Mail-Adresse">
+      <button class="btn pink" type="submit">abonnieren ♡</button>
+      <label class="consent"><input type="checkbox" id="nl-ok" required>
+        <span>Ich bin einverstanden, dass meine E-Mail an <b>follow.it</b> geht, das die Benachrichtigungen verschickt. Abmelden geht jederzeit per Link in jeder Mail.</span></label>
+      <div class="nl-msg" id="nl-msg" role="status"></div>
+    </form>
     <div class="hint" id="hint">💡 zieh einen Wunsch zu Mochi 🐶 → er frisst ihn &amp; er wird Favorit ✨</div>
   </header>
 
@@ -1098,6 +1126,7 @@ async function load() {
     const wanted = decodeURIComponent(location.hash.replace(/^#tag-/, ""));
     if (wanted && groups().some(([t]) => t === wanted)) state.tags.add(wanted);
     setupPrice(); renderStats(); renderChips(); renderShelves();
+    openFromHash();
   } catch (e) {
     $("#updated-text").textContent = "zuletzt aktualisiert: ? 😿";
     $("#shelves").replaceChildren(h("div", { class: "empty" }, h("span", { class: "big", text: "😿" }),
@@ -1425,6 +1454,40 @@ addEventListener("pointerup", (e) => Drag.end(e));
 addEventListener("pointercancel", (e) => Drag.end(e));
 document.addEventListener("touchmove", (e) => { if (Drag.active) e.preventDefault(); }, { passive: false });
 document.addEventListener("contextmenu", (e) => { if (Drag.active || Drag.pending) e.preventDefault(); });
+
+/* ── Newsletter (follow.it verschickt die Mails, sobald feed.xml neue Wünsche hat) ── */
+// ↓ Hier die Formular-Adresse aus deinem follow.it-Konto eintragen (steht im "action" vom Formular-Code)
+const NEWSLETTER_ACTION = "";
+(() => {
+  const form = $("#newsletter"), msg = $("#nl-msg");
+  if (NEWSLETTER_ACTION) form.action = NEWSLETTER_ACTION;
+  form.addEventListener("submit", (e) => {
+    if (!NEWSLETTER_ACTION) {
+      e.preventDefault();
+      msg.style.color = "#d02f80";
+      msg.textContent = "🥺 der Newsletter ist noch nicht ganz eingerichtet – bald!";
+      return;
+    }
+    // Formular wird in einem neuen Tab an follow.it geschickt → dort ggf. bestätigen
+    Sound.chime();
+    const r = form.getBoundingClientRect();
+    spawn(r.left + r.width / 2, r.top + r.height / 2, 18, { chars: ["💌", "💖", "✨", "📬"], speed: 6, life: 1400, size: [6, 11] });
+    form.classList.remove("done"); void form.offsetWidth; form.classList.add("done");
+    msg.style.color = "";
+    msg.textContent = "📬 yay! schau gleich in dein Postfach und bestätige die Mail 💖";
+    if (!Dog.isHidden()) { Dog.mood("happy", 1600); Dog.say("yay, ein neuer fan!! 💌🐾", 3000); }
+    setTimeout(() => { $("#nl-email").value = ""; $("#nl-ok").checked = false; }, 300);
+  });
+})();
+
+// Link aus der Mail (…#w-<id>) öffnet den Wunsch direkt
+function openFromHash() {
+  const m = location.hash.match(/^#w-(.+)$/);
+  if (!m) return;
+  const it = state.items.find((x) => String(x.id) === decodeURIComponent(m[1]));
+  if (it) setTimeout(() => openModal(it), 400);
+}
+addEventListener("hashchange", openFromHash);
 
 load();
 </script>
